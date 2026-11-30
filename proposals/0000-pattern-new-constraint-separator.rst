@@ -651,6 +651,11 @@ We wish to preserve the ``⊢`` (Right Tack, U+22A2) symbol to represent ``|-`` 
 
     pattern ExNumPat :: (Num a, Eq a) ⊢ (Show b) => b -> T a
 
+Template Haskel
+~~~~~~~~~~~~~~~~~~
+
+Template Haskell should also need updating for more flexible signatures for data-like patterns.
+
 
 Costs and Drawbacks
 -------------------
