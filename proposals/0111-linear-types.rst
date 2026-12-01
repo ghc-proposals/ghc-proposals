@@ -40,7 +40,7 @@ the `extended version of the paper <https://arxiv.org/abs/1710.09756>`_.
   <https://github.com/tweag/linear-types/releases/download/v2.3-pre.0/minicore.pdf>`_
 
 Current status
-==============
+--------------
 
 Edited April 3, 2020.
 
@@ -101,7 +101,7 @@ does not immediately mean we are at an impasse -- it just means that we need
 to have more discussion.
 
 Previous condition
-------------------
+~~~~~~~~~~~~~~~~~~
 
 - We must work out an acceptable syntax for this all. In particular, ``:`` in
   types is taken by the list-cons operator, so we'll need something new.
@@ -110,7 +110,7 @@ This condition has been met, by using a syntax around ``%``, as described in
 the Syntax_ section below.
   
 Motivation
-==========
+----------
 
 Type safety enforces that *well-typed programs do not go wrong*.
 Programs will sometimes crash, or fail to terminate, but they do not
@@ -195,7 +195,7 @@ captured with linear types. Here are a few more:
   but shared between two language runtimes.
 
 Proposed Change Specification
-=============================
+-----------------------------
 
 .. _Specification:
 
@@ -209,7 +209,7 @@ take advantage of these new types to perform new optimisations or
 better code generation.
 
 Definition
-----------
+~~~~~~~~~~
 
 We say that a function ``f`` is *linear* when ``f u`` is consumed
 exactly once implies that ``u`` is *consumed exactly once* (defined
@@ -234,7 +234,7 @@ still build safe programming interfaces, as explained in the
 Exceptions_ section below).
 
 Polymorphism
-------------
+~~~~~~~~~~~~
 
 In order for linear functions and unrestricted functions not to live
 in completely distinct worlds, to avoid code duplication, we
@@ -259,7 +259,7 @@ hence, would require four identical implementations:
   (.) :: (b %p -> c) -> (a %q -> b) -> a %(p ':* q) -> c
 
 Syntax
-------
+~~~~~~
 
 .. _Syntax:
 
@@ -359,7 +359,7 @@ type `a`, the symbol `%`, the type literal `1`, the symbol `->` and
 the type `b`.
 
 Printing
---------
+~~~~~~~~
 
 This proposal introduces a new compiler flag to control how
 multiplicities are printer: ``-fprint-explicit-multiplicities``. It is
@@ -405,7 +405,7 @@ to control the printing of arrows in Core (in particular in the
 linter's error messages) in the same way.
 
 Constructors & pattern-matching
--------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. _`Constructors & pattern-matching`
 
@@ -458,7 +458,7 @@ An exception to this rule is ``newtype`` declarations in GADT syntax:
 below).
 
 Linear constructors and backward compatibility
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. _`Linear constructors`:
 
@@ -506,7 +506,7 @@ turns out not to be complete. See `More multiplicities`_ for
 considerations in a more general setting.
 
 Monomorphisation
-----------------
+~~~~~~~~~~~~~~~~
 
 .. _Monomorphisation:
 
@@ -541,7 +541,7 @@ of the `Linear constructors`_ section). But defaulting to ``p=ω``,
 lets the constraint solver pick the intended ``Category`` instance.
 
 Strict & unpacked fields
-------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~
 
 Strict fields, whether unpacked or not, are treated, for the purpose of linearity, just like
 regular fields, *e.g.*
@@ -567,7 +567,7 @@ regular fields, *e.g.*
     -- T :: forall p q a. (a, a) %p -> a %q -> T a
 
 Base
-----
+~~~~
 
 Because linear functions only strengthen the contract of unrestricted
 functions, a number of functions of ``base`` can get a more precise
@@ -600,7 +600,7 @@ will at least define the following data type:
 See the paper for intuitions about the ``Unrestricted`` data type.
 
 Multiplicities
---------------
+~~~~~~~~~~~~~~
 
 .. _Multiplicities:
 
@@ -684,7 +684,7 @@ Then ``xi`` has multiplicity annotation ``p*qi``. For instance
                 -- multiplicity p
 
 Deep patterns & multiple-argument equations
--------------------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. _Patterns:
 
@@ -715,7 +715,7 @@ the same multiplicity as the intermediate variable).
       (x, y) -> …
 
 Typechecking equations
-~~~~~~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^^^^^^
 
 In a definition with multiple equations, each equation is typechecked
 independently.
@@ -755,7 +755,7 @@ Let us consider a judgement ``Γ ⊢ (b1 : A1 %π1) … (bn : An %πn) → u : B
 
 
 Unboxed and unlifted data types
--------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 GHC supports unboxed data types such as ``(#,#)`` (unboxed pair) and
 ``(#|#)`` (binary unboxed sum), and (boxed) unlifted data types such
@@ -795,7 +795,7 @@ internally (see `The Core corner`_): they simply don't have a syntax
 yet.
 
 Records and projections
------------------------
+~~~~~~~~~~~~~~~~~~~~~~~
 
 .. _Records:
 
@@ -850,7 +850,7 @@ while a mere convenience, is desirable (see *e.g.* `here
 <https://github.com/tweag/linear-base/blob/e72d996b5d0600b2d5f2483b95b064d524c83e46/src/System/IO/Resource.hs#L59-L61>`_).
 
 Records in GADT syntax
-~~~~~~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^^^^^^
 
 Records can also be defined in GADT syntax:
 
@@ -888,7 +888,7 @@ With absence of annotation interpreted as annotating with ``'One``.
 
 
 Inference
----------
+~~~~~~~~~
 
 .. _Inference:
 
@@ -926,7 +926,7 @@ annotation. The process for this is not yet defined (see `Unresolved
 questions`_ below for a more precise description of this issue).
 
 Let and where bindings
-----------------------
+~~~~~~~~~~~~~~~~~~~~~~
 
 *This section is written with let bindings, but all of the same applies
 to where bindings.*
@@ -1020,7 +1020,7 @@ Here are a few examples that illustrate the typing rules
    let %1 !(Ur x) = u in (x, x, x)
 
 Non-variable linear let-bound patterns must be strict
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Non-variable linear patterns can't be lazy (see `Lazy patterns`_). In
 practice, this means that, in order to be linear, non-variable
@@ -1078,7 +1078,7 @@ With ``-XStrict``::
    let ~(x, y) = u in …
 
 Non-variable linear patterns are monomorphic
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. _`Non-variable linear patterns are monomorphic`
 
@@ -1122,7 +1122,7 @@ prevents generalisation of non-variable pattern bindings even in this
 case.
 
 Effect and Interactions
-=======================
+-----------------------
 
 .. _Interactions:
 
@@ -1142,7 +1142,7 @@ Linear data types are just regular Haskell types, which means it is
 cheap to interact with existing libraries.
 
 Non-termination, exceptions & catch
------------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. _Exceptions:
 
@@ -1214,7 +1214,7 @@ releasing resources in case of exception. The release in case of
 exception would be, however, less timely.
 
 Can ``RIO`` have a ``catch``?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 It is possible to catch exceptions inside of ``RIO``. But in order to
 ensure resource safety, the type cannot be linear:
@@ -1286,7 +1286,7 @@ In summary:
   are released
 
 Can I throw linear exceptions?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 In the type of ``catchL`` above, the type of the handler is ``e -> RIO a``. 
 Correspondingly, the type of the exception-throwing primitives are:
@@ -1310,7 +1310,7 @@ consider exceptions as only carrying unrestricted payloads in our
 library.
 
 Rebindable Syntax
------------------
+~~~~~~~~~~~~~~~~~
 
 There is an unpleasant interaction with ``-XRebindableSyntax``: ``if u then t else e`` 
 is interpreted as ``ifThenElse u t e``.
@@ -1320,7 +1320,7 @@ linearly typed programs might not type check with
 ``-XRebindableSyntax`` enabled.
 
 Unrestricted newtypes
----------------------
+~~~~~~~~~~~~~~~~~~~~~
 
 The meta-theory of linear types in a lazy language fails if we allow
 unrestricted ``newtype``-s:
@@ -1339,10 +1339,10 @@ consumed. So ``newtype`` must not accept non-linear arrow with
 -XLinearTypes`_ below).
 
 Pattern-matching
-----------------
+~~~~~~~~~~~~~~~~
 
 Constructor patterns
-~~~~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^^^^
 
 The specification in `Constructors & pattern-matching`_ is extended as
 follows:
@@ -1367,12 +1367,12 @@ follows:
   ``u`` can, essentially, only apply ``f`` to ``x``, in order to be well-typed.
 
 Wildcard patterns
-~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^
 
 Linear wildcard patterns are disallowed.
 
 Lazy patterns
-~~~~~~~~~~~~~
+^^^^^^^^^^^^^
 
 .. _`Lazy patterns`
 
@@ -1402,7 +1402,7 @@ Which is not well-typed since, in particular, ``fst`` is not linear.
 So ``swap'`` must be given the type ``(a,b) -> (b,a)``.
 
 Strict patterns
-~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^
 
 Strict patterns are linear, including when applied to a variable, so
 that
@@ -1413,7 +1413,7 @@ that
     f $! x = let !vx = x in f vx
 
 Unresolved pattern forms
-~~~~~~~~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^^^^^^^^
 
 - It is unknown at this point whether view patterns can be linear
 - It is unknown at this point whether ``@`` pattern of the form ``x@C _ _`` 
@@ -1423,7 +1423,7 @@ Unresolved pattern forms
 - There is no account yet of linear pattern synonyms.
 
 Kinds
------
+~~~~~
 
 With or without ``-XDataKinds``, this proposal does not allow for
 linear type-level functions (in other words, there is no linear arrow
@@ -1438,7 +1438,7 @@ is no compelling motivation at the moment for linear type-level
 functions.
 
 Without -XLinearTypes
----------------------
+~~~~~~~~~~~~~~~~~~~~~
 
 .. _`Without -XLinearTypes`:
 
@@ -1470,7 +1470,7 @@ in code without ``-XLinearTypes`` to be *linear*, despite the
 ostensible use of an unrestricted arrow.
 
 Let bindings and polymorphism
------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. _`Let bindings and polymorphism`
 
@@ -1567,10 +1567,10 @@ See also `#18461 note <https://gitlab.haskell.org/ghc/ghc/-/issues/18461#note_50
 initial discussion on this difficulty.
 
 Costs and Drawbacks
-===================
+-------------------
 
 Learnability
-------------
+~~~~~~~~~~~~
 
 This proposal tries hard to make the changes unintrusive to newcomers,
 or indeed to the existing language ecosystem as a whole. However, if
@@ -1580,7 +1580,7 @@ their existence. They can be safely ignored, but teachers of Haskell
 might still consider them distracting for their students.
 
 Development and maintenance
----------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The arrow type constructor is constructed and destructed a lot in
 GHC's internals. So there are many places in the type checker where
@@ -1607,7 +1607,7 @@ a simplified fragment is better suited for our use-case that the full
 generality of AC.
 
 Alternatives
-============
+------------
 
 .. _Alternatives:
 
@@ -1615,7 +1615,7 @@ This section describes variants that could be considered for inclusion
 in the proposal.
 
 Lexical tokens of the multiplicity-parametric arrow
----------------------------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Other syntaxes have been discussed during the course of the proposal
 process. They are listed here for the records.
@@ -1656,7 +1656,7 @@ believe are very good:
   applies to ``(->_p)``.
 
 Lexical token of the linear arrow
----------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Other notations have been discussed during the course of the proposal
 process. They are listed here for the records.
@@ -1672,7 +1672,7 @@ process. They are listed here for the records.
   multiplicity-parametric arrows.
 
 Name of the multiplicity
-------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~
 
 The proposal names the two multiplicities ``One`` and ``Many`` (these
 names were proposed by @jeltsch).
@@ -1684,7 +1684,7 @@ programmers. Instead ``Many`` is named after the ``many`` function
 from ``Control.Applicative`` which is more familiar.
 
 Name of the extension
----------------------
+~~~~~~~~~~~~~~~~~~~~~
 
 This proposal uses ``-XLinearTypes`` as the name for the extension it
 introduces. We believe it is the most appropriate name for this
@@ -1708,10 +1708,10 @@ not. The notional future extension, if it comes to exist, could in
 this context be named ``LinearityKind`` or something to that effect.
 
 Syntax of multiplicity expression
----------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Dedicated syntax
-~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^
 
 We proposed that, in ``a %p -> b``, ``p`` could be any expression, as
 long as it is of kind ``Multiplicity``. This is simpler in terms of
@@ -1733,7 +1733,7 @@ So we could decide to restrict ``p`` to the following grammar:
          | ( MULT )
 
 Constrained variables
-~~~~~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^^^^^
 
 Another simple variant on the syntax of ``a %p -> b`` is to restrict
 ``p`` to be a variable, and when ``p`` needs to be a composed
@@ -1757,7 +1757,7 @@ It does look a bit curious. But it's a possiblity worth considering.
 
 
 Records in GADT syntax
-----------------------
+~~~~~~~~~~~~~~~~~~~~~~
 
 For record in GADT syntax, we proposed that the arrow symbol always be
 ``->``, but has no interpretation.
@@ -1787,10 +1787,10 @@ Which could be interpreted in one of two ways:
     R :: A %π -> B %π -> C -> R
 
 Unboxed data types
-------------------
+~~~~~~~~~~~~~~~~~~
 
 Mixed-multiplicity via unary tuples
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 To alleviate the lack of syntax for unboxed data types with mixed
 multiplicity, we can leverage the fact that unboxed data types compose
@@ -1813,7 +1813,7 @@ two linear. Due to the semantics of unboxed tuples, this doesn't incur
 any performance penalty, compared to a more native syntax.
 
 Syntax for native mixed-multiplicity unboxed data types
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Alternatively, we can come up with a syntax for mixed-multiplicity
 native unboxed data types (either only for unboxed tuples, or for both
@@ -1823,7 +1823,7 @@ No syntax has been proposed yet.
 
 
 Other strategies when -XLinearTypes is turned off
--------------------------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The proposal holds that in absence of ``-XLinearTypes``, GADT-syntax
 type declarations are interpreted as linear declarations. This
@@ -1856,7 +1856,7 @@ problem, let us outline an alternative plan.
   is emitted.
 
 Linear projections of records
------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Other strategies, compared to the one suggested in the Records_ section, could be
 deployed regarding the multiplicity of record projections.
@@ -1898,7 +1898,7 @@ deployed regarding the multiplicity of record projections.
 
 
 Syntax of binders with multiplicity
------------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. _`Binders with multiplicity`:
 
@@ -1906,7 +1906,7 @@ No alternative syntax has been proposed for binders with multiplicity
 yet.
 
 Affine types instead of linear types
-------------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. _`Affine types`:
 
@@ -2014,7 +2014,7 @@ this proposal to focus first on the minimal system that adequately
 addresses the motivations.
 
 Remarks on the relation between affine and linear types
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 As noted by @rleshchinskiy, we can recover, in a limited case, the
 guarantees of linear types in system (2) via an encoding. The idea is
@@ -2060,7 +2060,7 @@ Therefore, despite the tantalising proximity, system (1) and (2) are
 different in practice.
 
 η-expansion
------------
+~~~~~~~~~~~
 
 .. _`η-expansion`:
 
@@ -2156,7 +2156,7 @@ For all these reasons we removed η-expansion in favour of the solution
 based on making constructor polymorphic when they are applied.
 
 Subtyping instead of polymorphism
----------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. _Subtyping:
 
@@ -2170,7 +2170,7 @@ examples will work better with one or the other. Therefore it makes
 sense to go for the simplest one.
 
 Zero as a multiplicity
-----------------------
+~~~~~~~~~~~~~~~~~~~~~~
 
 The implementation, and the usage-based definition of linearity in the
 Multiplicities_ section, use a ``0``. It is currently kept out of the
@@ -2274,7 +2274,7 @@ creates a small complication. Which can be solved in a number of way:
   act on extended multiplicities.
 
 No annotation on case
----------------------
+~~~~~~~~~~~~~~~~~~~~~
 
 .. _`No annotation on case`
 
@@ -2287,7 +2287,7 @@ types and unrestricted data types are one and the same. And sacrifices
 much code reuse.
 
 Uniqueness instead of linearity
--------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Languages like Clean and Rust have a variant of linear types called
 uniqueness, or ownership, typing. This is a dual notion: instead of
@@ -2320,7 +2320,7 @@ specify and implement than linear types systems such as this
 proposal's.
 
 Linearity-in-kinds
-------------------
+~~~~~~~~~~~~~~~~~~
 
 Instead of adding a type for linear function, we could classify types
 in two kinds: one of unrestricted types and one of linear
@@ -2378,7 +2378,7 @@ presentations of dependent types with linearity-in-kinds disallow
 linear types as arguments of dependent functions.
 
 Additive conjunction
---------------------
+~~~~~~~~~~~~~~~~~~~~
 
 There is a connective of linear logic which is not included in this
 proposal: the additive conjunction, typically written ``A&B``. It
@@ -2417,10 +2417,10 @@ So on balance, we didn't consider additive pairs to be useful enough
 to justify a dedicated implementation and syntax.
 
 Future extensions (not part of this proposal)
----------------------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Toplevel-linear binders
-~~~~~~~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^^^^^^^
 
 .. _`Toplevel binders`:
 
@@ -2441,7 +2441,7 @@ This would allow libraries to abstract on ``main`` or to provide their
 own linearly-threaded token.
 
 More multiplicities
-~~~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^^^
 
 .. _`More multiplicities`
 
@@ -2503,7 +2503,7 @@ would define
   type CompatibleWithOne p = 1 ⩽ p
 
 Let bindings and polymorphism
------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 This proposal specifies (in particular in `Non-variable linear
 patterns are monomorphic`_) that
@@ -2513,7 +2513,7 @@ patterns are monomorphic`_) that
 3. Multiplicity annotated let-bound non-variable patterns are not generalised.
 
 MonoLocalBinds
-~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^
 
 We could choose not to imply ``-XMonoLocalBinds``. The whole point of
 having ``-XMonoLocalBinds`` is to make (2) irrelevant though. Because
@@ -2523,7 +2523,7 @@ standard already, being more or less necessary for ``-XGADTs`` and
 not implying ``-XMonoLocalBinds``.
 
 %Many annotated patterns
-~~~~~~~~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^^^^^^^^
 
 We could try to generalise multiplicity annotated bindings when they
 are annotated with ``%Many``. But it invites a lot of complication
@@ -2533,7 +2533,7 @@ take ``-XMonoLocalBinds`` for granted, where generalisation doesn't
 occur anyway.
 
 Restrictions of multiplicity-annotated let bindings
----------------------------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 A previous version of the proposal had a stronger, more syntactic,
 restriction on multiplicity-annotated bindings. It was required that
@@ -2548,7 +2548,7 @@ would have that ``let %Many (x, y) = u in …`` is never well-typed
 whereas ``let (x, y) = u in …`` (of course) is.
 
 The Core corner
-===============
+---------------
 
 .. _`The Core corner`:
 
@@ -2564,7 +2564,7 @@ describing a less idealised version of Core, which describe with
 precision the changes which we have to make.
 
 Changes to the type system
---------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Here is a summary of the changes included in the paper:
 
@@ -2603,7 +2603,7 @@ Note: the constraint arrow ``=>`` is interpreted as an unrestricted
 arrow (*i.e.* of multiplicity ω).
 
 Effect on transformations and passes
-------------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. _`Core transformations`:
 
@@ -2720,7 +2720,7 @@ of multiplicity 1, but the same arguments works for any multiplicity
 which are not ω (in particular multiplicity variables).
 
 Advanced typing rule for ``let``
---------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 There is no known account of a type-system which would account for the
 inlining transformation. Let alone of one which would not require too
@@ -2740,14 +2740,14 @@ again. But the case-binder does not have this property:
 computationally does not quite behave like a linear ``let``.
 
 Unresolved questions
-====================
+--------------------
 
 .. _`Unresolved questions`:
 
 This section summarises the questions that have yet to be resolved.
 
 Inference
----------
+~~~~~~~~~
 
 - There is no systematic account of type inference. Unification up to
   the theory of semi-ring being undecidable, there is no theoretically
@@ -2793,7 +2793,7 @@ to specify why a constraint hasn't been discharged.
 This is work in progress.
 
 Patterns
---------
+~~~~~~~~
 
 It is not clear yet how the following should be handled:
 
@@ -2815,7 +2815,7 @@ It is not clear yet how the following should be handled:
   defined. It is still unknown whether this problem is hard or easy.
 
 Syntax
-------
+~~~~~~
 
 Linear monads, like ``RIO`` in the socket motivating example will
 require the ``do`` notation to feel native and be comfortable to
@@ -2830,7 +2830,7 @@ is attempted in `this proposal
 <https://github.com/ghc-proposals/ghc-proposals/pull/78>`_.
 
 Implementation Plan
-===================
+-------------------
 
 - @aspiwack and @mpickering will implement the proposal. There is a
   prototype implementation hosted `here
