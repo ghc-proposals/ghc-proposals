@@ -152,3 +152,37 @@ texinfo_documents = [
      author, 'ghc-proposals', 'One line description of project.',
      'Miscellaneous'),
 ]
+
+
+# -- Section numbers ---------------------------------------------------------
+
+# GitHub renders the proposals with docutils directly. Docutils turns the
+# single top-level section of a document into its title, so ``.. sectnum::``
+# numbers the sections below it: 1, 2, 3, ... Sphinx also uses docutils, but
+# disables that transform and keeps the title as a section, so sectnum would
+# number the title 1 and the sections below it 1.1, 1.2, 1.3, ... Start
+# numbering below the title, so that the numbers match those shown on GitHub.
+
+from docutils import nodes
+from docutils.parsers.rst.directives.parts import Sectnum
+from docutils.transforms.parts import SectNum
+
+class TitleSectNum(SectNum):
+    """Number the sections below the title, as docutils does when it
+    promotes the single top-level section to the document title."""
+    def update_section_numbers(self, node, prefix=(), depth=0):
+        if node is self.document:
+            sections = [n for n in node.children if isinstance(n, nodes.section)]
+            if len(sections) == 1:
+                node = sections[0]
+        super().update_section_numbers(node, prefix, depth)
+
+class SectnumDirective(Sectnum):
+    def run(self):
+        pending = nodes.pending(TitleSectNum)
+        pending.details.update(self.options)
+        self.state_machine.document.note_pending(pending)
+        return [pending]
+
+def setup(app):
+    app.add_directive('sectnum', SectnumDirective, override=True)

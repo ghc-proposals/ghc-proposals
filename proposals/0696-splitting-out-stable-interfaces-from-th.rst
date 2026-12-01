@@ -309,7 +309,7 @@ Then whenever the class of datatypes supported by ``DeriveLift`` changed, we wou
 
 While we hold these to be valid concerns, we do not think expanding the interface of ``template-haskell-lift`` is the way to resolve them.
 This suggestion goes against our aim of decoupling ``template-haskell-lift`` from GHC.
-It is possible to shim over changes to the ``Lift`` interface in ``ghc-internal`` as we've outlined in `section 1.3.1 <#131upgrading-libraries-independently-of-ghc>`_.
+It is possible to shim over changes to the ``Lift`` interface in ``ghc-internal`` as we've outlined in `section 1.3.1 <#upgrading-libraries-independently-of-ghc>`_.
 But it is not possible to shim over features implemented in the compiler.
 If the implementation of ``DeriveLift`` changed then we would be forced to have a sequence of versions of ``template-haskell-lift`` without either backwards- or forwards-compatibility.
 This would greatly limit the benefits of this proposal.

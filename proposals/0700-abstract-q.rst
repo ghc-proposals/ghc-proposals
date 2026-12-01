@@ -99,7 +99,7 @@ Proposed Library Change Specification
 
 This proposal requires making changes to the interface of ``template-haskell``.
 In this section we will purely focus on the changes to the interface.
-We will return to the implementation details in `Implementation plan <#7implementation-plan>`_
+We will return to the implementation details in `Implementation plan <#implementation-plan>`__
 
 The interface of ``Language.Haskell.TH.Syntax`` (and ``Language.Haskell.TH``) will change from::
 

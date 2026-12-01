@@ -15,6 +15,9 @@ The contents of this proposal forms the basis of
 >  Pickering, M., Mesquita, R. and Gundry, A., Explicit Level Imports. Trends in Functional Programming 2025.
 
 
+Introduction
+------------
+
 Template Haskell allows *staged metaprogramming*: writing Haskell code that is
 executed during the compilation stage, rather than merely compiled so that it
 can be executed at the later runtime stage. In practice, most programs can be
