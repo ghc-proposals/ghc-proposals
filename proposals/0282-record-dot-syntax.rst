@@ -71,7 +71,7 @@ required are an unambiguous consequences of those.
 
 The prototype implements the parsing scheme presented here. More
 information about the prototype is available in `this
-section <#91-prototype>`__.
+section <#prototype>`__.
 
 2.1 Definitions
 ~~~~~~~~~~~~~~~
@@ -489,7 +489,7 @@ with either the ``NoFieldSelectors`` extension or\
 ----------------------
 
 The implementation of this proposal adds code to the compiler, but not a
-huge amount. Our `prototype <#91-prototype>`__ shows the essence of the
+huge amount. Our `prototype <#prototype>`__ shows the essence of the
 parsing changes, which is the most complex part.
 
 If this proposal becomes widely used then it is likely that all Haskell

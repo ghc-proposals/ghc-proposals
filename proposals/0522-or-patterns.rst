@@ -86,7 +86,6 @@ This proposal adds one more production to the nonterminal ``pat``: ::
 The concrete changes to GHC's grammar (that is, `Parser.y <https://gitlab.haskell.org/ghc/ghc/-/blob/master/compiler/GHC/Parser.y>`_) are given in section `8.1`_.
 
 Some examples that this new grammar produces:
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Or patterns with parentheses: ::
 
@@ -302,7 +301,7 @@ So the following example would not type check because the Or pattern doesn't pro
  foo x (IsInt1 {}; IsInt2 {}) = x + 1
 
 
-Considering view patterns, these do work seamlessly with Or patterns. As specified in `5`_, Or patterns will just merge the required constraints which come from view patterns. This would work: ::
+Considering view patterns, these do work seamlessly with Or patterns. As specified in `2.2`_, Or patterns will just merge the required constraints which come from view patterns. This would work: ::
 
  f :: (Eq a, Show a) => a -> a -> Bool
  f a (((== a) -> True); (show -> "yes")) = True
