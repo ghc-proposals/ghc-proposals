@@ -30,7 +30,7 @@ Parallel hardware is here. The overwhelming majority of GHC users probably has a
   * ``Control.Concurrent.STM.registerDelay`` aborts compilation without ``-threaded``.
   * Other uses of the event manager, such as ``getSystemEventManager`` fail.
   * ``System.Timeout`` falls back to an inefficient implementation.
-  * Parallelism (``+RTS -N`) doesn't work.
+  * Parallelism (``+RTS -N``) doesn't work.
 
 Here is a couple of more points, which cannot be classified as problems per se but still suggest going for the switch:
 

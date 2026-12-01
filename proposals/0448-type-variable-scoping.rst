@@ -1207,7 +1207,7 @@ The effects of this proposal are written out in the individual sections.
 Here, I summarize the effects on the principles_.
 
 1. We get closer to the `Lexical Scoping Principle`_:
-   with ``-XNoPatternSignatureBinds`, type variables cannot be bound in pattern signatures,
+   with ``-XNoPatternSignatureBinds``, type variables cannot be bound in pattern signatures,
    closing one of the places where the `Lexical Scoping Principle`_ is currently violated.
 
    This would not be the case with the treatment of in-scope variables as originally written in `#126`_,

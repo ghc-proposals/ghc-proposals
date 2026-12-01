@@ -132,6 +132,7 @@ Trace Info
 We could annotate the specific location that each instance was provided from.
 
 .. code-block:: none
+
   >> :instances Sum [] []
   ..
   Functor (Sum [] [])    -- (Functor f, Functor g) => Functor (Sum f g) -- Defined in ‘Data.Functor.Sum’
