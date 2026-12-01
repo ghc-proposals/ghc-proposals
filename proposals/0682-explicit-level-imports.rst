@@ -1,3 +1,6 @@
+Explicit Level Imports
+======================
+
 .. author:: Matthew Pickering, Rodrigo Mesquita, Adam Gundry
 .. date-accepted:: 2025-03-06
 .. ticket-url:: https://gitlab.haskell.org/ghc/ghc/-/issues/25828
@@ -7,14 +10,10 @@
 .. contents::
 .. sectnum::
 
-
 The contents of this proposal forms the basis of
 
 >  Pickering, M., Mesquita, R. and Gundry, A., Explicit Level Imports. Trends in Functional Programming 2025.
 
-
-Explicit Level Imports
-======================
 
 Template Haskell allows *staged metaprogramming*: writing Haskell code that is
 executed during the compilation stage, rather than merely compiled so that it
@@ -60,7 +59,7 @@ This proposal draws on ideas discussed previously in
 
 
 Motivation
-==========
+----------
 
 Level-correct programs are necessary when using staged programming so
 that the program can be cleanly separated into compile-time and runtime
@@ -112,7 +111,7 @@ By being very precise at levels modules are needed at, there are many advantages
 
 
 Example
-#######
+~~~~~~~
 
 A very common pattern for using Template Haskell is the following::
 
@@ -163,7 +162,7 @@ few imports).
 
 
 Definitions
-###########
+~~~~~~~~~~~
 
 **stage**
   A moment in time for which modules are compiled and at which a program can be
@@ -237,7 +236,7 @@ Definitions
 
 
 Background: Cross Stage Persistence
-###################################
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 GHC currently has several means to fix level-incorrect programs automatically.
 These techniques are (confusingly) called **cross-stage persistence**.
@@ -323,10 +322,10 @@ definition to be used in a splice in the same module as its definition.
 
 
 Proposed Change Specification
-=============================
+-----------------------------
 
 The precise changes
-###################
+~~~~~~~~~~~~~~~~~~~
 
 This proposal adds two language extensions, ``ExplicitLevelImports``, which is
 off by default in all existing language editions, and
@@ -375,7 +374,7 @@ the syntax of ``splice`` and ``quote`` imports without obliging the whole module
 to be level-correct.
 
 Example
--------
+^^^^^^^
 
 For example, the following is accepted under the default
 ``ImplicitStagePersistence``, but will be rejected under
@@ -413,7 +412,7 @@ due to the implicit lifting, ``quoteC`` is elaborated to ``[| $(lift baz) |]``,
 which correctly places ``baz`` used at level 0.
 
 Consequences and payoff
-#######################
+~~~~~~~~~~~~~~~~~~~~~~~
 
 Using ``ExplicitLevelImports`` makes programming a little less convenient:
 sometimes definitions must be put in another module; and imports must be
@@ -472,7 +471,7 @@ discussed in more detail in the "Implicit lifting and deriving Lift instances"
 section.
 
 Syntax for imports
-##################
+~~~~~~~~~~~~~~~~~~
 
 Under ``ExplicitLevelImports``, the syntax for imports becomes::
 
@@ -514,7 +513,7 @@ The following are rejected::
 
 
 Name resolution and ambiguous variables
-#######################################
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Name resolution ("renaming") does not take account of the level at which an
 identifier was imported when disambiguating ambiguous names, even though this is
@@ -546,7 +545,7 @@ with ``ExplicitLevelImports``, it will be accepted after erasing all
 
 
 Exports
-#######
+~~~~~~~
 
 This section amends the `exports section <https://www.haskell.org/onlinereport/haskell2010/haskellch5.html#x11-1000005.2>`_ of the Haskell Report to account for levels.
 
@@ -593,7 +592,7 @@ An implicit export which doesn't export any bindings issues a warning under ``-W
 
 
 Class instance resolution
-#########################
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Class instances carry a level, much like identifiers, and must be used at the
 correct level.  This will be enforced by the type-checker under
@@ -648,7 +647,7 @@ However the following is accepted::
 
 
 Exports of class instances
-##########################
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Only instances available at level 0 are re-exported from a module.  For example,
 the following is rejected::
@@ -676,10 +675,10 @@ This is necessary for a clean separation between stages, because instances may e
 
 
 Examples
-========
+--------
 
 Splice imports
-##############
+~~~~~~~~~~~~~~
 
 A "splice" import is prefixed with ``splice``. In this example, identifiers from
 ``A`` can be used only in top-level splices and identifiers from ``B``
@@ -705,7 +704,7 @@ Thus:
 
 
 Splice imports example: ``printf``
-##################################
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Let ``printf :: String -> Q Exp`` be defined in ``Printf``, such that the
 arguments received by ``printf`` applied to a formatting string is determined at
@@ -740,7 +739,7 @@ Splice-importing ``Printf`` makes it clear to both humans and compilers that
 
 
 Quote imports
-#############
+~~~~~~~~~~~~~
 
 A "quote" import is prefixed with ``quote``.  In this example, identifiers from
 ``A`` can be used **only** in quotes, while identifiers from ``B`` **cannot** be
@@ -763,7 +762,7 @@ so evaluating ``z`` at runtime requires ``foo`` to be available).
 
 
 Module Stages
-#############
+~~~~~~~~~~~~~
 
 Modules are compiled at a specific stage. Levels within a module are interpreted
 as offsets to the specific stage at which the module is being compiled.
@@ -823,7 +822,7 @@ to future work and will be necessary for Cabal to support cross-compilation prop
 
 
 Module stage offsetting example
-###############################
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The interaction between stages and level offsetting can be understood more clearly through an example.
 Module ``A`` splices ``foo`` from module ``B`` which both quotes ``bar`` from module ``C`` and uses ``baz`` from ``D``::
@@ -877,7 +876,7 @@ module are offset by -1. Conversely, ``quote`` imports offset the levels by +1,
 thereby making all the levels align correctly.
 
 Implicit Stage Persistence and Stages
-#####################################
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Modules using implicit stage persistence place a set of strong requirements on itself and
 immediate dependencies. Consider this example where module ``B`` uses ``ImplicitStagePersistence``::
@@ -919,7 +918,7 @@ extension is wholly motivated by the desire to control these requirements in an 
 fashion.
 
 ImplicitStagePersistence, Stages and TemplateHaskellQuotes
-##########################################################
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 A more refined specification is possible if you observe that ``TemplateHaskellQuotes``
 can only persist identifiers forwards. Therefore if you have ``ImplicitStagePersistence``
@@ -951,10 +950,10 @@ to negative as well as positive levels.
 
 
 Effect and Interactions
-=======================
+-----------------------
 
 Case Study: ``pandoc``
-######################
+~~~~~~~~~~~~~~~~~~~~~~
 
 The `pandoc <https://hackage.haskell.org/package/pandoc>`_ library is a medium-sized package that
 contains approximately 200 modules. It uses ``TemplateHaskell`` in a light manner in order to embed
@@ -976,7 +975,7 @@ It can also be easily observed from looking at the imports that
 This information can be used by the driver in order to simplify the compilation pipeline.
 
 Typed Template Haskell
-######################
+~~~~~~~~~~~~~~~~~~~~~~
 
 Typed Template Haskell (TTH) is an extension of Template Haskell that allows
 using type-safe staged programming for program optimisation.  (Its typical use
@@ -1018,7 +1017,7 @@ of scope.
 
 
 Implicit lifting and deriving ``Lift`` instances
-################################################
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 .. _lift_instances:
 
 ``Lift`` instances are used to provide serialisation-based cross-stage
@@ -1079,7 +1078,7 @@ as it is otherwise orthogonal to the current proposal.
 
 
 Implicit ``Prelude`` imports
-############################
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ``Prelude`` does not get implicitly imported with ``splice`` or ``quote``. Therefore
 if you wish to use definitions from your ``Prelude`` module at non-zero levels
@@ -1105,7 +1104,7 @@ Here ``id`` is available at level -1 thanks to ``import splice Prelude``, and
 
 
 Costs and Drawbacks
-===================
+-------------------
 
 * The user has to be aware of the significance of using splice imports.
 
@@ -1138,7 +1137,7 @@ Costs and Drawbacks
 
 
 Backward Compatibility
-======================
+----------------------
 
 Since ``ImplicitStagePersistence`` is enabled by default, this proposal is
 backwards compatible.  Existing programs will continue to work unchanged, though
@@ -1150,12 +1149,12 @@ implementation and experience with the feature.
 
 
 Alternatives
-============
+------------
 
 
 
 Multiple levels within a single module
-######################################
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 One possible design that mitigates the need for module-level granularity of
 imports, inspired by the Racket and `MacoCaml <https://dl.acm.org/doi/pdf/10.1145/3607851>`_ languages, is the introduction of an
@@ -1179,7 +1178,7 @@ The current proposal doesn't include such a change for two reasons:
 
 
 Level-correct package dependencies
-##################################
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The splice and quote imports in this proposal make it possible to express which
 module dependencies are required at which stages.  Ultimately, it would make
@@ -1193,7 +1192,7 @@ for future work to improve Cabal's cross-compilation support.
 
 
 Imports with explicit level numbers
-###################################
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The current proposal permits imports only at levels -1, 0 or 1. This means it is
 not possible to introduce a binding for use in a splice contained within another
@@ -1219,7 +1218,7 @@ of reducing complexity we do not propose supporting this at present.
 
 
 Inferring splice/quote imports based on usage
-#############################################
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Since our proposed approach has the type-checker verify that usage of ``splice``
 or ``quote`` imports is correct, it may be possible in principle to infer where
@@ -1241,7 +1240,7 @@ to using ``ExplicitLevelImports``.
 
 
 Syntactic alternatives
-######################
+~~~~~~~~~~~~~~~~~~~~~~
 
 There are several proposals for the syntax of explicit level imports:
 
@@ -1285,7 +1284,7 @@ There are several proposals for the syntax of explicit level imports:
 
 
 Implicit Splice/Quote Prelude imports
-#####################################
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 In the proposal ``Prelude`` must be imported explicitly at non-zero levels.
 
@@ -1316,7 +1315,7 @@ explicitly on a prelude at different levels if they want to do so.
 
 
 Other alternatives
-##################
+~~~~~~~~~~~~~~~~~~
 
 * The extension could apply only to "home" modules (those from the package being compiled), because the primary benefits of
   splice imports are when using GHC's ``--make`` mode. As the proposal stands,
@@ -1348,19 +1347,19 @@ Other alternatives
 
 
 Unresolved Questions
-====================
+--------------------
 
 None.
 
 
 Implementation Plan
-===================
+-------------------
 
 Matthew has implemented a `prototype <https://gitlab.haskell.org/ghc/ghc/-/tree/wip/splice-imports-2024?ref_type=heads>`_.
 
 
 Acknowledgements
-================
+----------------
 
 Work on this proposal and its implementation was carried out by `Well-Typed
 <https://well-typed.com/>`_ thanks to funding from `Mercury
