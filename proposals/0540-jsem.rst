@@ -335,7 +335,7 @@ protocol version 1.
 **Compatibility matrix (POSIX).**
 
 +---------------------+-----------------------+---------------------------------+
-| GHC ↓ \\ Cabal →   | 3.12–3.16 (v1)        | 3.18+ (v2)                      |
+| GHC ↓ \\ Cabal →    | 3.12–3.16 (v1)        | 3.18+ (v2)                      |
 +=====================+=======================+=================================+
 | 9.8–9.14 (v1)       | Works (same libc) /   | Cabal detects v1 GHC, does      |
 |                     | **Broken** (mixed     | not pass ``-jsem``, falls back  |
@@ -614,6 +614,6 @@ Footnotes
 
 .. [19] `https://github.com/haskell/cabal/pull/8557 <https://github.com/haskell/cabal/pull/8557>`_
 
-.. [20] `https://github.com/haskell/cabal/issues/9993`_
+.. [20] `<https://github.com/haskell/cabal/issues/9993>`_
 
-.. [21] `https://gitlab.haskell.org/ghc/ghc/-/issues/25087`_
+.. [21] `<https://gitlab.haskell.org/ghc/ghc/-/issues/25087>`_

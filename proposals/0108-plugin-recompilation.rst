@@ -113,7 +113,7 @@ Calculating fingerprints
 ------------------------
 
 Users can use the same functions that GHC uses internally to compute fingerprints.
-The `GHC.Fingerprint<https://hackage.haskell.org/package/base-4.10.1.0/docs/GHC-Fingerprint.html>`_ module provides useful functions for constructing fingerprints. For example, combining
+The `GHC.Fingerprint <https://hackage.haskell.org/package/base-4.10.1.0/docs/GHC-Fingerprint.html>`_ module provides useful functions for constructing fingerprints. For example, combining
 together ``fingerprintFingerprints`` and ``fingerprintString`` provides an easy to
 to naively fingerprint the arguments to a plugin.::
 
