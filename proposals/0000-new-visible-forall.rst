@@ -184,15 +184,15 @@ The formal grammar changes for visible ``forall``:
 
 .. code:: abnf
 
-    foralls ::= 'forall' tvbndrs [ '::' ktype ] '.'      ;-- upd
-              ;-- | 'forall' tvbndrs '->'                ;-- remove
+    foralls ::= 'forall' tvbndrs '.'      
+              ;-- | 'forall' tvbndrs '->'              ;-- remove
               | <empty>
 
     tvbndrs ::= tvbndr1 { tv_bndr1 }
 
-    tvbndr1 ::= [ '@' ] tyvar                            ;-- upd
-              | [ '@' ] '(' tyvar '::' ktype ')'         ;-- upd
-              | [ '@' ] '{' tyvar [ '::' ktype ] '}'     ;-- upd
+    tvbndr1 ::= [ '@' ] tyvar                          ;-- upd
+              | [ '@' ] '(' tyvar '::' ktype ')'       ;-- upd
+              | [ '@' ] '{' tyvar [ '::' ktype ] '}'   ;-- upd
 
 The formal grammar changes for delegations of visible ``forall`` (stage 1):
 
