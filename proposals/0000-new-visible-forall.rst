@@ -99,17 +99,17 @@ Proposed Change Specification
 
 #. New syntax for Constraints with delegations  ``(type a |- constraints) ->`` in the ``RequiredTypeArguments`` extension.
 
-#. Make the separator ``|-``a keyword in types in the ``RequiredTypeArguments`` extension.
+#. Make the separator ``|-`` a keyword in types in the ``RequiredTypeArguments`` extension.
 
 #. New syntax instead of ``foreach a.`` we replace to ``forall ~a.``.
 
 #. New syntax instead of ``foreach a ->`` we replace to ``forall ~@a. (type a) ->``.
 
-#. Make the syntax ``forall a ->``deprecated, and later it could be removed.
+#. Make the syntax ``forall a ->`` deprecated, and later it could be removed.
 
-#. Make the syntax ``foreach a.``deprecated, and later it could be removed.
+#. Make the syntax ``foreach a.`` deprecated, and later it could be removed.
 
-#. Make the syntax ``foreach a ->``deprecated, and later it could be removed.
+#. Make the syntax ``foreach a ->`` deprecated, and later it could be removed.
 
 We remain with just one forall "∀" quantifier for all 3 roles: 
 
@@ -217,7 +217,11 @@ Examples with several tyvars:
 
   toTuple :: forall @a @b. (type (a, b)) -> a -> b -> (b, a) 
   
-  baz :: forall a b @c @d. (Read a, Show b) => a -> b -> (type c |- Read c) -> c -> (type d |- Show d) -> d -> ((a, c), (b, d))
+  baz :: forall a b @c @d. (Read a, Show b) => 
+         a -> b -> 
+         (type c |- Read c) -> c -> 
+         (type d |- Show d) -> d -> 
+         ((a, c), (b, d))
 
 Examples with equalities:
 ::
@@ -268,6 +272,11 @@ Alternatives
 ------------
 
 The main alternative is "status quo" - to remain as it is.
+
+Stage 2
+~~~~~~~~
+
+Stage 2 is optional and could be removed.
 
 
 Unresolved Questions
