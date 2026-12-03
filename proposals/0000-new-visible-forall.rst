@@ -43,7 +43,7 @@ But, further it goes, it starts look less appealing.
 
       bar :: forall a -> C a => a -> a
 	  
-	  baz :: forall a -> (C a, D a) => Int
+      baz :: forall a -> (C a, D a) => Int
 
 #. Furthermore, parentheses with ``forall`` and Constraints make syntax even worse.
    It looks like Constraints are independent from ``forall``!
@@ -51,7 +51,7 @@ But, further it goes, it starts look less appealing.
 
       bar' :: forall a -> ((C a) => a -> a)
 	  
-	  baz' :: forall a -> ((C a, D a) => Int)
+      baz' :: forall a -> ((C a, D a) => Int)
 
 #. Finally, having 2 different (but specialized) universal quantifiers to represent 
    just one "∀" quantifier the current syntax is a bad design.
@@ -90,7 +90,7 @@ Proposed Change Specification
 
 #. Make the type variable binder ``@a`` in ``forall`` out of order of the rest binders.
 
-#. Visible ``forall @a.`` binders could be inferred from delegations  ``(type a) ->``.
+#. Visible ``forall @a.`` binders could be written implicit and could be inferred from delegations  ``(type a) ->``.
 
 #. Visible ``forall @a.`` binders without delegations ``(type a) ->`` cause an error.
 
@@ -108,6 +108,13 @@ Proposed Change Specification
 
 #. Make the syntax ``foreach a ->`` Deprecated and lately it could be removed.
 
+We remain just one forall "∀" quantifier for all 3 roles: 
+
+- as Invisible forall ``forall a.``
+- as Visible forall ``forall @a. (type a) ->``
+- as Invisible foreach ``forall ~a.``
+- as Visible foreach ``forall ~@a. (type a) ->``
+
 We make forall binders optionally implicit:
 ::
 
@@ -124,7 +131,10 @@ We make grammar similar to both ``TypeAbstraction`` and ``ExplicitNamespaces``:
   id' @a x = x
 
   idt' :: forall @a. (type a) -> a -> a
-  idt' a x = x
+  idt' (type a) x = x
+
+  idt'' :: forall @a. (type a) -> a -> a
+  idt'' a x = x
 
 Binders for visible ``forall`` is out of order, but they are checked if binding is delegated:
 ::
@@ -134,13 +144,13 @@ Binders for visible ``forall`` is out of order, but they are checked if binding 
   maa @a x = x
   
   -- visible binders do not affect the signature
-  foo :: forall ai bi ci @av @bv @cv. ai -> ...
-  foo :: forall @av @bv @cv ai bi ci. ai -> ...
-  foo :: forall ai @av bi @bv ci @cv. ai -> ...
-  foo :: forall @av ai @bv bi @cv ci. ai -> ...
-  foo :: forall ai bi ci @cv @bv @av. ai -> ...
-  foo :: forall @cv @bv @av ai bi ci. ai -> ...
-  foo :: forall ai @bv @cv @av bi ci. ai -> ...
+  foo :: forall a b c @a' @b' @c'. a -> ...
+  foo :: forall @a' @b' @c' a b c. a -> ...
+  foo :: forall a @a' b @b' c @c'. a -> ...
+  foo :: forall @a' a @b' b @c' c. a -> ...
+  foo :: forall a b c @c' @b' @a'. a -> ...
+  foo :: forall @c' @b' @a' a b c. a -> ...
+  foo :: forall a @b' @c' @a' b c. a -> ...
 
 Constraints are attached to delegations after type variable and before the ``->`` arrow.
 ::
