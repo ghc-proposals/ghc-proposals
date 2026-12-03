@@ -18,27 +18,27 @@ Motivation
 
 The Visible ForAll awesome feature was added to GHC as an extension with ... an initial pre-proposal syntax.
 
-In first glance this syntax looks genius.
-If and only if there is just one type variable and it is first argument,
+At first glance, this syntax looks genius.
+If and only if there is just one type variable and it is the first argument,
 then ``forall`` looks fine.
-But, further it goes, it starts look less appealing.
+But, further it goes, it starts to look less appealing.
    
-#. Visible ``Forall`` arguments start shift right and it is much harder to count type variables.
+#. Visible ``Forall`` arguments start shifting right, and it is much harder to count type variables.
    ::
 
       foo  :: forall a -> a -> forall b -> b -> forall c -> (a, b, c)
 
-#. More Visible ``Forall`` arguments makes signature more and more verbose and longer.
+#. More Visible ``Forall`` arguments make signatures more verbose and longer.
 
-#. The main feature, the arrow ``->`` is not necessary means amount of visible arguments,
+#. The main feature: the arrow ``->`` is not necessary, meaning fewer visible arguments,
    because the syntax allows writing several type arguments in one visible ``forall``.
    ::
    
       foo' :: forall a b c -> a -> b -> (a, b, c)
 	  
-#. However, that syntax becomes look unappealing when visible ``forall`` is written
+#. However, that syntax becomes unappealing when visible ``forall`` is written
    together with Constraints.
-   It looks like Constraints are attached to next argument or even to return type!
+   It looks like Constraints are attached to the next argument or even to the return type!
    ::
 
       bar :: forall a -> C a => a -> a
@@ -46,7 +46,7 @@ But, further it goes, it starts look less appealing.
       baz :: forall a -> (C a, D a) => Int
 
 #. Furthermore, parentheses with ``forall`` and Constraints make syntax even worse.
-   It looks like Constraints are independent from ``forall``!
+   It looks like Constraints are independent of ``forall``!
    ::
 
       bar' :: forall a -> ((C a) => a -> a)
@@ -54,16 +54,19 @@ But, further it goes, it starts look less appealing.
       baz' :: forall a -> ((C a, D a) => Int)
 
 #. Finally, having 2 different (but specialized) universal quantifiers to represent 
-   just one "∀" quantifier the current syntax is a bad design.
+   just one "∀" quantifier, the current syntax is a weak design.
    ::
    
       nee :: forall a. forall b -> a -> b -> Either a b
 
 
-Since the ``RequiredTypeArguments`` extension is an Experimental extension and the syntax is not widespread yet, it is not too late to make some changes to the syntax. 
-It is better to make this syntax more optimal **as soon as possible**, before it gets "locked in" and gives backwards-maintainability headaches.
+``RequiredTypeArguments`` extension is an Experimental extension,
+which means the syntax and semantics that are enabled by the extension are likely to change regularly.
+Since the syntax is not widespread yet, it is not too late to make some changes to the syntax. 
+It is better to make this syntax more optimal **as soon as possible**, 
+before it gets "locked in" and gives backwards-maintainability headaches.
 
-This Proposal suggests adding a new syntax for visible type variables and deprecating the use of the old one.
+This Proposal suggests adding a new syntax for visible type variables and deprecating the old one.
 ::
 
   foo2  :: forall @a @b @c. (type a) -> a -> (type b) -> b -> (type c) -> c -> (a, b, c)
@@ -86,29 +89,29 @@ Proposed Change Specification
    in ``RequiredTypeArguments`` extension, where ``forall @a.`` is a binder 
    and ``(type a)`` is a binder delegation.
 
-#. Make the word ``type`` as keyword in types in ``RequiredTypeArguments`` extension.
+#. Make the word ``type`` as a keyword in types in the ``RequiredTypeArguments`` extension.
 
-#. Make the type variable binder ``@a`` in ``forall`` out of order of the rest binders.
+#. Make the type variable binder ``@a`` in ``forall`` out of order of the rest of the binders.
 
-#. Visible ``forall @a.`` binders could be written implicit and could be inferred from delegations  ``(type a) ->``.
+#. Visible ``forall @a.`` binders could be written implicitly and could be inferred from delegations  ``(type a) ->``.
 
 #. Visible ``forall @a.`` binders without delegations ``(type a) ->`` cause an error.
 
-#. New syntax for Constraints with delegations  ``(type a |- constraints) ->`` in ``RequiredTypeArguments`` extension.
+#. New syntax for Constraints with delegations  ``(type a |- constraints) ->`` in the ``RequiredTypeArguments`` extension.
 
-#. Make the separator ``|-`` as keyword in types in ``RequiredTypeArguments`` extension.
+#. Make the separator ``|-``a keyword in types in the ``RequiredTypeArguments`` extension.
 
 #. New syntax instead of ``foreach a.`` we replace to ``forall ~a.``.
 
 #. New syntax instead of ``foreach a ->`` we replace to ``forall ~@a. (type a) ->``.
 
-#. Make the syntax ``forall a ->`` Deprecated and lately it could be removed.
+#. Make the syntax ``forall a ->``deprecated, and later it could be removed.
 
-#. Make the syntax ``foreach a.`` Deprecated and lately it could be removed.
+#. Make the syntax ``foreach a.``deprecated, and later it could be removed.
 
-#. Make the syntax ``foreach a ->`` Deprecated and lately it could be removed.
+#. Make the syntax ``foreach a ->``deprecated, and later it could be removed.
 
-We remain just one forall "∀" quantifier for all 3 roles: 
+We remain with just one forall "∀" quantifier for all 3 roles: 
 
 - as Invisible forall ``forall a.``
 - as Visible forall ``forall @a. (type a) ->``
@@ -136,7 +139,7 @@ We make grammar similar to both ``TypeAbstraction`` and ``ExplicitNamespaces``:
   idt'' :: forall @a. (type a) -> a -> a
   idt'' a x = x
 
-Binders for visible ``forall`` is out of order, but they are checked if binding is delegated:
+Binders for visible ``forall`` are out of order, but they are checked if binding is delegated:
 ::
 
   -- ERROR: type variable @b is bounded by forall, but is unused
@@ -152,19 +155,19 @@ Binders for visible ``forall`` is out of order, but they are checked if binding 
   foo :: forall @c' @b' @a' a b c. a -> ...
   foo :: forall a @b' @c' @a' b c. a -> ...
 
-Constraints are attached to delegations after type variable and before the ``->`` arrow.
+Constraints are attached to delegations after the type variable and before the ``->`` arrow.
 ::
 
   show' :: forall @a. (type a |- Show a) -> a -> String
   
   reread :: forall @a. (type a |- (Show a, Read a)) -> a -> a
 
-In Stage 1 just 1  "naked" type variable are allowed in ``(type tyvar) ->`` arguments.
+In Stage 1, just 1  "naked" type variable is allowed in ``(type tyvar) ->`` arguments.
 ::
 
   foo2  :: forall @a @b @c. (type a) -> a -> (type b) -> b -> (type c) -> c -> (a, b, c)
   
-In Stage 2 composed type, including several type variable are allowed in ``(type type) ->`` arguments.
+In Stage 2, composed types, including several type variables, are allowed in ``(type sometype) ->`` arguments.
 Type variables are extracted and decomposed.
 ::
 
@@ -233,6 +236,15 @@ Examples with equalities:
    beginProof :: (type a) -> a :~: a
    beginProof _ = Refl
 
+Stage 2
+~~~~~~~~
+
+Benefits of developing the 2nd stage are shown in the following examples:
+::
+
+    boo :: forall @t @a. (type (t a) |- (Show a, Show (t a)) -> String -> t a
+
+    fooTuple :: forall @a @b @c. (type (a, b, c)) -> a -> b -> c -> (a, b, c)
 
 Effect and Interactions
 -----------------------
