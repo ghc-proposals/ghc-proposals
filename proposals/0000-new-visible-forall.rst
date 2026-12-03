@@ -189,6 +189,7 @@ The formal grammar changes for visible ``forall``:
 
     tvbndr1 ::= [ '@' ] tyvar                            ;-- upd
               | [ '@' ] '(' tyvar '::' ktype ')'         ;-- upd
+              | [ '@' ] '{' tyvar [ '::' ktype ] ')'     ;-- upd
 
 The formal grammar changes for delegations of visible ``forall`` (stage 1):
 
