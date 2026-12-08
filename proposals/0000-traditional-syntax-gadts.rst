@@ -15,13 +15,16 @@ We propose allowing traditional-like syntax for declaring GADTs.
 Motivation
 ----------
 
-For a long time, GHC has forbidden using traditional-like syntax 
-for GADT declarations for unclear reasons.
+For a long time, GADT syntax was the only way to declare GADTs in GHC.
 The GADT syntax was introduced to GHC (not to Haskell itself) 
 as "another syntax" to traditional syntax!
+Neither the Haskell98 nor Haskell2010 language specification supports GADT syntax!
 It was designed because "with traditional syntax it is not possible to express GADT"!
+So, GHC forbids using traditional-like syntax for GADT declarations for unclear reasons.
+
 But it is possible to express GADT using traditional-like syntax 
-in a handy, intuitive, understandable way.
+in a convenient, intuitive, understandable way.
+Hopefully, traditional-like syntax can express GADTs!
 
 And for a long time, in many cases, traditional syntax 
 is very useful for data declarations.
