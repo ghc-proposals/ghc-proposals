@@ -21,10 +21,11 @@ for GADT declarations for unclear reasons.
 And for a long time, in many cases, traditional syntax 
 is very useful for data declarations.
 
-This also would be symmetric and fair to support traditional-like syntax.
+This would also be fair to support traditional-like syntax.
+This also makes traditional-like syntax more consistent and universal.
 
 So, with this proposal, we allow explicitly writing a return type
-to any data constructor with fields after ``::`` signature separator
+to any data constructor with fields after the ``::`` signature separator
 in traditional syntax for data declarations for GADTs.
 
 For example :
