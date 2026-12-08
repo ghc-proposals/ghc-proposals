@@ -1,0 +1,145 @@
+Traditional Syntax GADTs
+=========================
+
+.. author:: Viktor WW
+.. date-accepted:: 
+.. ticket-url:: 
+.. implemented:: 
+.. highlight:: haskell
+.. header:: This proposal is `discussed at this pull request <https://github.com/ghc-proposals/ghc-proposals/pull/783>`_.
+.. sectnum::
+.. contents::
+
+We propose allowing traditional-like syntax for declaring GADTs.
+
+Motivation
+----------
+
+For a long time, GHC has forbidden using traditional-like syntax 
+for GADT declarations for unclear reasons.
+
+And for a long time, in many cases, traditional syntax 
+is very useful for data declarations.
+
+So, with this proposal, we allow explicitly writing a return type
+to any data constructor with fields after ``::`` signature separator
+in traditional syntax for data declarations for GADTs.
+
+For example :
+::
+
+    data MyMaybe a =
+         Nothing
+       | JustInt Int  :: Maybe Int
+       | JustInt Bool :: Maybe Bool
+       | JustInt Char :: Maybe Char
+       | Just a
+
+
+Proposed Change Specification
+-----------------------------
+
+Introduce a new extension ``TraditionalSyntaxGADTs``.
+
+With this extension, we could explicitly write a return type 
+to any data constructor with fields after the ``::`` signature separator
+in traditional syntax for ``data`` / ``type data`` / ``data instance`` 
+GADTs declarations.
+
+Syntax
+~~~~~~~~~~~~
+
+The formal grammar changes for traditional Syntax GADTs:
+
+.. code:: abnf
+
+    topdecl ::= 'type' simpletype '=' type
+              | 'data' [ context '=> ] simpletype [ '=' constrs | 'where' datasigs ] [ deriving ]
+              | ……
+
+    constrs ::= constr1 [ '::' atype ] { '|' constrN [ '::' atype ] }    ;-- upd
+	
+	
+Examples
+--------
+
+GADT example with traditional syntax:
+::
+
+    data Expr a = 
+         LitInt Int    :: Expr Int
+       | LitBool Bool  :: Expr Bool
+       | Add (Expr Int)  (Expr Int)  :: Expr Int
+       | If  (Expr Bool) (Expr a) (Expr a)
+
+    eval :: Expr a -> a
+    eval (LitInt n)  = n
+    eval (LitBool b) = b
+    eval (Add x y)   = eval x + eval y
+    eval (If c t e)  = if eval c then eval t else eval e
+
+There is a minimal difference between syntaxes sometimes
+::
+
+    data U a = MkU :: U ()
+	
+    data F x y = MkF y :: F (Maybe z) y
+	
+    data IndexKind i =
+         ByName   :: IndexKind String
+       | ByNumber :: IndexKind Int
+
+An example with ``data instance`` :
+::
+
+    data family G a b
+	
+    data instance G [a] b =
+          G1 c  :: G [Int] b
+        | G2    :: G [a] Bool
+
+
+Effect and Interactions
+-----------------------
+
+Extension implies ``TypeFamilies``, ``TypeData`` extensions.
+
+
+Costs and Drawbacks
+-------------------
+
+We expect the implementation and maintenance costs of separator change has low difficulty.
+
+
+Backward Compatibility
+----------------------
+
+No breakage, as the new syntax is only enabled with the extension.
+
+
+Alternatives
+------------
+
+The primary alternative is "status quo".
+
+It is not necessary to add a new extension ``TraditionalSyntaxGADTs``, 
+it could be included into ``GADTs`` extension.
+
+Unresolved Questions
+--------------------
+
+None.
+
+
+Implementation Plan
+-------------------
+
+Unclear. The author cannot implement this proposal.
+
+
+Acknowledgments
+---------------
+
+
+Endorsements
+-------------
