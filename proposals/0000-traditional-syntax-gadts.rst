@@ -21,6 +21,8 @@ for GADT declarations for unclear reasons.
 And for a long time, in many cases, traditional syntax 
 is very useful for data declarations.
 
+This also would be symmetric and fair to support traditional-like syntax.
+
 So, with this proposal, we allow explicitly writing a return type
 to any data constructor with fields after ``::`` signature separator
 in traditional syntax for data declarations for GADTs.
@@ -34,6 +36,16 @@ For example :
        | JustBool Bool :: MyMaybe Bool
        | JustChar Char :: MyMaybe Char
        | Just a
+
+Is just the same as with GADT Syntax:
+::
+
+    data MyMaybe a where
+         Nothing  :: MyMaybe a
+         JustInt  :: Int -> MyMaybe Int
+         JustBool :: Bool -> MyMaybe Bool
+         JustChar :: Char -> MyMaybe Char
+         Just     :: a -> MyMaybe a
 
 
 Proposed Change Specification
@@ -57,9 +69,11 @@ The formal grammar changes for traditional Syntax GADTs:
               | 'data' [ context '=> ] simpletype [ '=' constrs | 'where' datasigs ] [ deriving ]
               | ……
 
-    constrs ::= constr1 [ '::' atype ] { '|' constrN [ '::' atype ] }    ;-- upd
-	
-	
+    constrs ::= constrDecl1 { '|' constrDeclN } 
+
+    constrDecl ::= [ foralls ] [ context '=>' ] constr1 [ '::' atype ]      ;-- upd
+
+
 Examples
 --------
 
@@ -77,6 +91,15 @@ GADT example with traditional syntax:
     eval (LitBool b) = b
     eval (Add x y)   = eval x + eval y
     eval (If c t e)  = if eval c then eval t else eval e
+
+which it could be written with GADT syntax:
+::
+
+    data Expr a where 
+         LitInt  :: Int -> Expr Int
+         LitBool :: Bool -> Expr Bool
+         Add     :: Expr Int -> Expr Int -> Expr Int
+         If      :: Expr Bool -> Expr a -> Expr a -> Expr a
 
 There is a minimal difference between syntaxes sometimes
 ::
@@ -98,6 +121,17 @@ An example with ``data instance`` :
           G1 c  :: G [Int] b
         | G2    :: G [a] Bool
 
+
+Several examples with Constraints and existential:
+::
+
+  data TE a = 
+       forall b. MkTE b (b -> a)
+     | forall b. MkTEInt b (b -> Int) :: TE Int
+
+  data MyGADT a =
+       MyGADT1 Int      :: MyGADT Int
+     | Eq a => MyGADT2 a
 
 Effect and Interactions
 -----------------------
