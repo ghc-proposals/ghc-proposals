@@ -30,9 +30,9 @@ For example :
 
     data MyMaybe a =
          Nothing
-       | JustInt  Int  :: Maybe Int
-       | JustBool Bool :: Maybe Bool
-       | JustChar Char :: Maybe Char
+       | JustInt  Int  :: MyMaybe Int
+       | JustBool Bool :: MyMaybe Bool
+       | JustChar Char :: MyMaybe Char
        | Just a
 
 
