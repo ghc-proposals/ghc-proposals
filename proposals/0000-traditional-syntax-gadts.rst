@@ -17,12 +17,21 @@ Motivation
 
 For a long time, GHC has forbidden using traditional-like syntax 
 for GADT declarations for unclear reasons.
+The GADT syntax was introduced to GHC (not to Haskell itself) 
+as "another syntax" to traditional syntax!
+It was designed because "with traditional syntax it is not possible to express GADT"!
+But it is possible to express GADT using traditional-like syntax 
+in a handy, intuitive, understandable way.
 
 And for a long time, in many cases, traditional syntax 
 is very useful for data declarations.
 
 This would also be fair to support traditional-like syntax.
 This also makes traditional-like syntax more consistent and universal.
+Because right now, with a traditional-like syntax, it is possible to declare
+any data declaration, except GADTs.
+This proposal suggests closing this gap: traditional-like syntax will be as universal 
+as GADTs syntax!
 
 So, with this proposal, we allow explicitly writing a return type
 to any data constructor with fields after the ``::`` signature separator
