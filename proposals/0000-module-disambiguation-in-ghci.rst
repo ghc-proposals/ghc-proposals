@@ -431,12 +431,12 @@ which we commit to do. Addition of unit range support can then follow if
 there are sufficient resources. Following are the details of the plan in
 tabular form:
 
-==================================   =============   ==================   ===================
-Feature                              GHCi affected   ``cabal`` affected   Implementer
-==================================   =============   ==================   ===================
-Module references with unit IDs      ✓               ✗                    Well-Typed
-Module references with unit ranges   ✓               ✓                    possibly Well-Typed
-==================================   =============   ==================   ===================
+==================================   =============   ==================
+Feature                              GHCi affected   ``cabal`` affected
+==================================   =============   ==================
+Module references with unit IDs      ✓               ✗
+Module references with unit ranges   ✓               ✓
+==================================   =============   ==================
 
 
 Endorsements
