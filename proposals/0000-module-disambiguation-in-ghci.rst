@@ -313,12 +313,13 @@ Costs and Drawbacks
 We tentatively estimate the amount of full time work needed to implement
 this proposal to be as follows:
 
-==================================   ===============
-Feature                              Number of weeks
-==================================   ===============
-Module references with unit IDs      2
-Module references with unit ranges   4
-==================================   ===============
+==================================   ================   ===============
+Feature                              Changed software   Number of weeks
+==================================   ================   ===============
+Module references with unit IDs      GHCi               2
+Module references with unit ranges   GHCi               3
+Module references with unit ranges   ``cabal``          1
+==================================   ================   ===============
 
 We expect the follow-up maintenance cost to be low, since these new
 features should be largely independent of other features.
@@ -426,16 +427,11 @@ At this point, there are no unresolved questions.
 Implementation Plan
 ===================
 
-First, support for module references with unit IDs shall be implemented.
-Addition of unit range support can then follow if there are sufficient
-resources. Following are the details of the plan in tabular form:
-
-==================================   =============   ==================
-Feature                              GHCi affected   ``cabal`` affected
-==================================   =============   ==================
-Module references with unit IDs      ✓               ✗
-Module references with unit ranges   ✓               ✓
-==================================   =============   ==================
+`The section “Costs and Drawbacks” <#costs-and-drawbacks>`_ already lays
+out a three-steps plan for implementing this proposal. An implementer
+does not have to commit to performing all three steps. It is reasonable
+to tackle the first only, with the option that the remaining two are
+carried out later, possibly by another implementer.
 
 
 Endorsements
