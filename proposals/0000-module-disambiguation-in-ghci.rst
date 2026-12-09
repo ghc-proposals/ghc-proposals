@@ -426,10 +426,9 @@ At this point, there are no unresolved questions.
 Implementation Plan
 ===================
 
-First, support for module references with unit IDs shall be implemented,
-which we commit to do. Addition of unit range support can then follow if
-there are sufficient resources. Following are the details of the plan in
-tabular form:
+First, support for module references with unit IDs shall be implemented.
+Addition of unit range support can then follow if there are sufficient
+resources. Following are the details of the plan in tabular form:
 
 ==================================   =============   ==================
 Feature                              GHCi affected   ``cabal`` affected
