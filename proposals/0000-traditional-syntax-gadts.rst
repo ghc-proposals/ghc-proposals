@@ -15,11 +15,11 @@ We propose allowing traditional-like syntax for declaring GADTs.
 Motivation
 ----------
 
-For a long time, GADT syntax (syntax trough signatures) was the only way to declare GADTs in GHC.
+For a long time, GADT syntax (syntax through signatures) was the only way to declare GADTs in GHC.
 The GADT syntax was introduced to GHC (not to Haskell itself) 
 as "another syntax" to traditional syntax!
 Neither the Haskell98 nor Haskell2010 language standard specification supports 
-GADT syntax (syntax trough signatures)!
+GADT syntax (syntax through signatures)!
 It was designed because "with traditional syntax it is not possible to express GADT"!
 So, GHC forbids using traditional-like syntax for GADT declarations for unclear reasons.
 
@@ -34,8 +34,8 @@ This would also be fair to support traditional-like syntax.
 This also makes traditional-like syntax more consistent and universal.
 Because right now, with a traditional-like syntax, it is possible to declare
 any data declaration, except GADTs.
-This proposal suggests closing this gap: traditional-like syntax will be 
-as powerful and universal as GADTs syntax (syntax trough signatures)!
+This proposal suggests closing this gap: traditional-like syntax for data declaration
+will have the same features as a GADT syntax (syntax through signatures) has!
 
 So, with this proposal, we allow explicitly writing a return type
 to any data constructor with fields after the ``::`` signature separator
@@ -51,7 +51,7 @@ For example :
        | JustChar Char :: MyMaybe Char
        | Just a
 
-Is just the same as with GADT Syntax(syntax trough signatures):
+Is just the same as with GADT Syntax(syntax through signatures):
 ::
 
     data MyMaybe a where
@@ -61,7 +61,7 @@ Is just the same as with GADT Syntax(syntax trough signatures):
          JustChar :: Char -> MyMaybe Char
          Just     :: a -> MyMaybe a
 
-Additionally, traditional-like syntax becomes handy when less then a half of 
+Additionally, traditional-like syntax becomes handy when less then half of 
 data constructors are specialized.
 ::
 
