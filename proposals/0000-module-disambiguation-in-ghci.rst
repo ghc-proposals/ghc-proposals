@@ -7,7 +7,7 @@ Module Disambiguation in GHCi
 .. ticket-url:: https://gitlab.haskell.org/ghc/ghc/-/work_items/28122
 .. implemented:: […]
 .. highlight:: haskell
-.. header:: This proposal is discussed at `pull request #N.N. <https://github.com/ghc-proposals/ghc-proposals/pull/n-n>`_.
+.. header:: This proposal is discussed at `pull request #785 <https://github.com/ghc-proposals/ghc-proposals/pull/785>`_.
 .. sectnum::
 .. contents::
 
