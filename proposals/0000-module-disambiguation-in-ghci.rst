@@ -122,13 +122,14 @@ home unit depends on:
 * *package_name*\ ``-``\ *package_version*\ ``:``\ *component_type*\ ``:``\ *component_name*
 * *package_name*\ ``:``\ *component_type*\ ``:``\ *component_name*
 
-For component types, the titles of component sections in Cabal files
+For component types, `Cabal’s short component type identifiers
+<https://github.com/haskell/cabal/blob/80822e4f8146a5e19bf6651680e880feb396f054/Cabal/src/Distribution/Simple/BuildTarget.hs#L593-L598>`_
 shall be used, which are the following:
 
-* ``library``
-* ``executable``
+* ``lib``
+* ``exe``
 * ``test``
-* ``benchmark``
+* ``bench``
 
 This behavior of ``cabal repl`` allows its users to employ unit ranges
 that refer to Cabal concepts, like component type and component name,
@@ -209,7 +210,7 @@ possible:
 
 .. code-block:: none
 
-    ghci> :module + Main:ambiguity:executable
+    ghci> :module + Main:ambiguity:exe
     ghci> :module + Main:ambiguity:test
 
 Note that the package name cannot be left out, since it precedes the
