@@ -113,8 +113,13 @@ the following grammar:
 |  *unit_specifier*
 |    ⟶ *unit_range*
 
-We propose that ``cabal repl`` passes to GHCi unit specifiers of the
-following forms for every home unit and every external unit that any
+
+Suggested Changes to Cabal
+==========================
+
+Unit range constraints are intended to be primarily used with ``cabal
+repl``. We suggest that ``cabal repl`` passes to GHCi unit specifiers of
+the following forms for every home unit and every external unit that any
 home unit depends on:
 
 * *package_name*\ ``-``\ *package_version*\ ``:``\ *component_type*\ ``:``\ *component_name*
@@ -122,20 +127,21 @@ home unit depends on:
 
 For component types, `Cabal’s short component type identifiers
 <https://github.com/haskell/cabal/blob/80822e4f8146a5e19bf6651680e880feb396f054/Cabal/src/Distribution/Simple/BuildTarget.hs#L593-L598>`_
-shall be used, which are the following:
+should be used, which are the following:
 
 * ``lib``
 * ``exe``
 * ``test``
 * ``bench``
 
-This behavior of ``cabal repl`` allows its users to employ unit ranges
-that refer to Cabal concepts, like component type and component name,
-while GHCi can stay ignorant about these concepts, as it receives the
-ready-made unit specifiers of a session’s units from ``cabal repl``.
+The suggested behavior of ``cabal repl`` would allow its users to employ
+unit ranges that refer to Cabal concepts, like component type and
+component name, while GHCi would stay ignorant about these concepts, as
+it would receive the ready-made unit specifiers of a session’s units
+from ``cabal repl``.
 
-The choice of the above two forms of unit specifiers has a few
-interesting consequences:
+Using the above two forms of unit specifiers has a few interesting
+consequences:
 
 * The familiar syntax *package_name*\ ``-``\ *package_version* can be
   used in unit ranges. This is because unit specifiers of the first form
@@ -184,7 +190,8 @@ In this section, we are concerned with examples of module references, as
 their syntax and semantics are probably the most complex part of this
 proposal. The examples that we show here illustrate *typical* use cases.
 They all assume that the unit specifiers are those chosen by ``cabal
-repl``.
+repl`` as suggested in `the previous section
+<#suggested-changes-to-cabal>`_.
 
 
 Determining Component Types
@@ -310,7 +317,7 @@ Costs and Drawbacks
 ===================
 
 We tentatively estimate the amount of full time work needed to implement
-this proposal to be as follows:
+this proposal and the suggested changes to ``cabal`` to be as follows:
 
 ==================================   ================   ===============
 Feature                              Changed software   Number of weeks
@@ -324,15 +331,15 @@ We expect the follow-up maintenance cost to be low, since these new
 features should be largely independent of other features.
 
 A drawback of the unit range feature is that it requires changes to
-``cabal``.
+``cabal`` to reach its full potential.
 
 Support for unit constraints may make learning GHCi more challenging.
 However, this effect may be small, for the following reasons:
 
 * In many situations, unit constraints are not needed.
 
-* The unit range syntax is rather intuitive, especially with the unit
-  specifiers from ``cabal repl``.
+* The unit range syntax is rather intuitive, especially with the
+  suggested unit specifiers from ``cabal repl``.
 
 * The unit ID syntax is rarely needed.
 
@@ -427,10 +434,11 @@ Implementation Plan
 ===================
 
 `The section “Costs and Drawbacks” <#costs-and-drawbacks>`_ already lays
-out a three-steps plan for implementing this proposal. An implementer
-does not have to commit to performing all three steps. It is reasonable
-to tackle the first only, with the option that the remaining two are
-carried out later, possibly by another implementer.
+out a three-steps plan for implementing this proposal and the suggested
+changes to ``cabal``. An implementer does not have to commit to
+performing all three steps. It is reasonable to tackle the first only,
+with the option that the remaining two are carried out later, possibly
+by other implementers.
 
 
 Endorsements
