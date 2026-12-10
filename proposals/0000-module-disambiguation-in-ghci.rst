@@ -71,8 +71,17 @@ We propose to make GHCi commands accept *module references* instead of
 module names, where a module reference is either a module name or a
 combination of a module name and a *unit constraint*. The presence of a
 unit constraint shall indicate that the referenced module may come only
-from the units that satisfy this constraint. Unit constraints of the
-following kinds shall be supported:
+from the units that satisfy this constraint.
+
+For supporting unit constraints, GHCi shall accept, via a new command
+line flag, associations between units and *unit specifiers*. A unit
+specifier is a list of colon-separated fields. The general intention is
+that each field specifies a particular attribute of the associated unit,
+for example its package name or component type. Unit specifiers are only
+transient: they are not stored outside of the session context, in
+particular not in the package database.
+
+The unit constraints that GHCi shall support are the following ones:
 
 Unit IDs
     Unit IDs are what GHC uses to identify units. When treated as a
@@ -82,11 +91,7 @@ Unit IDs
     they are long and may contain hashes.
 
 Unit ranges
-    A unit range shall be a colon-separated list of fields. The
-    intention is that each field specifies the required value of a
-    particular unit attribute, for example package name or component
-    type. GHCi shall accept, via the command line, associations between
-    units and *unit specifiers*, which are field lists as well. A unit
+    Unit ranges shall follow the same syntax as unit specifiers. A unit
     range constraint shall be satisfied by a unit exactly if the unit
     range is equal to or a prefix [#prefix]_ of one of the unit
     specifiers associated with this unit. A unit range that covers
@@ -107,13 +112,6 @@ the following grammar:
 |    ⟶ ⟨a sequence of printable, non-whitespace, non-colon characters⟩
 |  *unit_specifier*
 |    ⟶ *unit_range*
-
-Unit specifiers are only transient: they are passed to GHCi upon
-invocation, are used only in the corresponding GHCi session, and are not
-stored outside of the session context, in particular not in the package
-database. Therefore, unit range constraints are not very useful on their
-own. However, they are intended to be primarily used with ``cabal
-repl``.
 
 We propose that ``cabal repl`` passes to GHCi unit specifiers of the
 following forms for every home unit and every external unit that any
@@ -303,9 +301,9 @@ the following:
   be ``+``, ``-``, or a number, none of which is a module reference with
   a unit constraint, and so ambiguity cannot occur.
 
-If associations between units and unit specifiers are passed to GHCi via
-a dedicated flag, there is no conflict with existing command line
-argument syntax.
+Since associations between units and unit specifiers are passed to GHCi
+via a new flag, there is no conflict with existing command line argument
+syntax.
 
 
 Costs and Drawbacks
