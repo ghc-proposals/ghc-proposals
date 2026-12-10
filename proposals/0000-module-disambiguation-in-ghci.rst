@@ -416,10 +416,10 @@ There is the following advantage of this alternative:
 
 There are also the following disadvantages:
 
-* Module references that are unambiguous with the actual proposal may be
-  ambiguous with this alternative solution, for example, because a unit
-  range ``test`` may refer to a package ``test`` or the component type
-  ``test``.
+* Module references that are unambiguous with the present proposal may
+  be ambiguous with this alternative solution, for example, because a
+  unit range ``test`` may refer to a package ``test`` or the component
+  type ``test``.
 
 * Implementation is harder.
 
