@@ -313,7 +313,7 @@ This extension indirectly affects ``TypeFamilies`` ,
 allowing checking occurence of associated type/data.
 
 This extension has **maximum effect** when it is used together 
-with the ``ConstraintSynonymInInstances`` extension.
+with the ``LiberalConstraintSynonyms`` extension.
 
 
 Costs and Drawbacks
