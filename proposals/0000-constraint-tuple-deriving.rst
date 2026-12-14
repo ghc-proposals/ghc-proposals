@@ -177,7 +177,7 @@ and ``DerivingStrategies``, allowing tuples with
 uncurried constraints in the deriving clause.
 
 This extension has **maximum effect** when it is used together 
-with ``ConstraintSynonymInInstances`` extension.
+with ``LiberalConstraintSynonyms`` extension.
 
 
 Costs and Drawbacks
