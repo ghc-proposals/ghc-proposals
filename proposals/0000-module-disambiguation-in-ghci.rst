@@ -117,10 +117,10 @@ the following grammar:
 Suggested Changes to Cabal
 ==========================
 
-Unit range constraints are intended to be primarily used with ``cabal
-repl``. We suggest that ``cabal repl`` passes to GHCi unit specifiers of
-the following forms for every home unit and every external unit that any
-home unit depends on:
+Unit range constraints are intended to be primarily used with
+``cabal repl``. We suggest that ``cabal repl`` passes to GHCi unit
+specifiers of the following forms for every home unit and every external
+unit that any home unit depends on:
 
 * *package_name*\ ``-``\ *package_version*\ ``:``\ *component_type*\ ``:``\ *component_name*
 * *package_name*\ ``:``\ *component_type*\ ``:``\ *component_name*
