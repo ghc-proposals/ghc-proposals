@@ -154,9 +154,9 @@ consequences:
   can only be dropped from the end. This is made possible through the
   version-less unit specifier form.
 
-* A unit specifier with a version specification unambiguously identifies
-  the component of the unit associated with it. This is because of the
-  following circumstances:
+* Using a unit specifier with a version specification as a unit range
+  unambiguously identifies the component of the unit associated with the
+  specifier. This is because of the following circumstances:
 
   - Package name, package version, component type, and component name
     together identify a component.
