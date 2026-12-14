@@ -45,6 +45,11 @@ you don't need to rewrite instances at all!
         show = ...
         read = ...
 
+*Note: similar feature is already partly implemented on MicroHS*
+`Instance declarations for Set of Classes 
+<https://github.com/augustss/MicroHs/pull/519>`_
+*and it is a part of* ``MultiClassInstances`` *extension now.*
+
 
 Proposed Change Specification
 ------------------------------
@@ -344,6 +349,9 @@ Acknowledgments
 Thanks to all contributors to original proposal 597 
 `Allow constraint tuples and synonyms in typeclass instance head 
 <https://github.com/ghc-proposals/ghc-proposals/pull/597>`_
+
+Thanks to MicroHs extension `Instance declarations for Set of Classes 
+<https://github.com/augustss/MicroHs/pull/519>`_
 
 
 Endorsements
