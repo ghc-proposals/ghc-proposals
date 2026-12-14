@@ -1,4 +1,4 @@
-Constraint Tuple In Instances
+Multi-Headed Instances
 ==============================
 
 .. author:: Viktor WW
@@ -54,7 +54,7 @@ you don't need to rewrite instances at all!
 Proposed Change Specification
 ------------------------------
 
-Introduce a new extension ``ConstraintTupleInstances``.
+Introduce a new extension ``MultiHeadedInstances``.
 
 With this extension, we could explicitly write:
 
