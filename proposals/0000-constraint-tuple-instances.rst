@@ -166,7 +166,7 @@ Checking rules
        -- OK 
        instance Eq SomeData | (Ord AnotherData) where ...
 
-#. If the method name (qualified enough) does not belong 
+#. If the method name (qualified enough) or associated type/data does not belong 
    to any class - neither for the headed one, nor for each from dependency, 
    then this causes an error.
    ::
@@ -185,9 +185,9 @@ Checking rules
            ME.(==) = ...
            MO.(<=) = ...
 
-#. If the method name (qualified enough) belongs to the headed class
-   and there exists the same qualified method name for any class from the dependency, 
-   then this causes an error.
+#. If the method name (qualified enough) or associated type/data 
+   belongs to the headed class and there exists the same qualified method name 
+   for any class from the dependency, then this causes an error.
    ::
 
        -- ERROR: same method name
@@ -204,7 +204,8 @@ Checking rules
               (==) = ...
            ME.(==) = ...
 
-#. If the method name (qualified enough) does not belong to the headed class,
+#. If the method name (qualified enough) or associated type/data 
+   does not belong to the headed class,
    but belongs to any class from the dependency, 
    then this method is marked as dead code and fully ignored.
    ::
@@ -213,8 +214,8 @@ Checking rules
        instance Eq SomeData | (Ord SomeData) where ...
            (<=) = ...
 
-#. Otherwise: if the method name (qualified enough) belongs to the headed class
-   and does not belong to any class from dependency, 
+#. Otherwise: if the method name (qualified enough) or associated type/data 
+   belongs to the headed class and does not belong to any class from dependency, 
    then this method is checked as a method without a constraint dependency.
    ::
 
@@ -307,6 +308,9 @@ Example with a constraint tuple in instance Head and with constraint dependency.
 
 Effect and Interactions
 -------------------------
+
+This extension indirectly affects ``TypeFamilies`` , 
+allowing checking occurence of associated type/data.
 
 This extension has **maximum effect** when it is used together 
 with the ``ConstraintSynonymInInstances`` extension.
