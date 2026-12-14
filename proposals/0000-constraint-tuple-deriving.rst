@@ -1,4 +1,4 @@
-Constraint Tuple Deriving
+Multi-Headed Deriving
 ===========================
 
 .. author:: Grigorii Gerasev, Viktor WW
@@ -40,7 +40,7 @@ Or the same with ``StandaloneDeriving`` extension
 Proposed Change Specification
 ------------------------------
 
-Introduce a new extension ``ConstraintTupleDeriving`` .
+Introduce a new extension ``MultiHeadedDeriving`` .
 
 With this extension, we could explicitly write:
 
