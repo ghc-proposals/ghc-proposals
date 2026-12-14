@@ -1,5 +1,5 @@
-Constraint Synonyms in Instance Head
-=========================================
+Liberal Constraint Synonyms
+===============================
 
 .. author:: Grigorii Gerasev, Viktor WW
 .. date-accepted:: 
@@ -42,7 +42,7 @@ They too could be replaced by constraint synonym instances.
 Proposed Change Specification
 ------------------------------
 
-Introduce a new extension ``ConstraintSynonymInstances``.
+Introduce a new extension ``LiberalConstraintSynonyms``.
 
 The proposal requires a new declaration to be allowed 
 in the head of class instances and deriving instances: constraint synonyms.
@@ -112,7 +112,7 @@ Example with constraint tuple synonyms:
         show = ...
         read = ...
 
-    -- same as (with Constraint Tuple In Instances)
+    -- same as (with Multi-Headed Instances)
     instance (Show MyInt, Read MyInt) where
         show = ...
         read = ...
@@ -131,7 +131,7 @@ Example with nested synonyms
         (*) = ...
         abs = ...
 
-    -- same as (with Constraint Tuple In Instances)
+    -- same as (with Multi-Headed Instances)
     instance Arithm MyData | (Abs MyData) where ...
     instance Abs MyData    | (Arithm MyData) where ...
 
@@ -157,7 +157,7 @@ Common derived instances use case
     -- same as (with Standalone Deriving)
     deriving instance ... => ToFromJSON MyData
 
-    -- same as (with Standalone Deriving and Constraint Tuple Deriving)
+    -- same as (with Standalone Deriving and Multi-Headed Deriving)
     deriving instance ... => (ToJSON MyData, FromJSON MyData)
 
 
@@ -176,7 +176,7 @@ It may be that some linters depend on current syntactic restrictions,
 the authors, however, are not aware of any specific cases.
 
 This extension has **maximum effect** when it is used together 
-with the ``ConstraintTupleInstances`` and ``ConstraintTupleDeriving`` extensions.
+with the ``MultiHeadedInstances`` and ``MultiHeadedDeriving`` extensions.
 
 Costs and Drawbacks
 ---------------------
