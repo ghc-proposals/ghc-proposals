@@ -31,6 +31,50 @@ Unfortunately we cannot unbox it inner type. ::
     fromBox :: Box -> ???
     fromBox (MkBox x)  = x
 
+Or can we unbox? ::
+
+    data E =  forall a. MkE [a]
+
+    lenE :: E -> Int
+    lenE (MkE xs) =
+      List.length xs
+
+Is desugared to Core:
+::
+
+    lenE =
+      \(e :: E) ->
+      case e of
+        MkE @a xs ->
+          List.length @a xs
+
+Category theory says:
+
+.. code:: none
+
+    X -- f --> Y -- g --> Z
+    |                     ^
+    -------- g . f -------|
+
+
+Then we could split ``lenE`` function to a composition of 2 functions:
+::
+
+    lenE :: E -> Int
+    lenE = lenL . unE
+
+where
+::
+
+    lenL :: forall a. [a] -> Int
+    lenL @a xs = List.length @a xs
+    
+    unE :: E -> exists a. [a]
+    unE (MkE @a xs) = therefore @a in xs
+
+It looks like that the compiler secretly support Dynamic Existentials, 
+but the rules how to use them are unknown.
+
 One of the great architectural achievements of Haskell language 
 is using "input types" for ``forall`` quantifier 
 (it appears in LHS part of equation only) 
@@ -38,10 +82,10 @@ and they are known during a compile time
 ::
 
     idS :: String -> String
-	idS x = x
+    idS x = x
 
     idA :: forall a. a -> a
-	idA @a x = x
+    idA @a x = x
 
 This proposal propose similar feature: using expression construction ``therefore in`` 
 after some evaluation in RHS part of equation as "output types" for ``exists`` quantifier
@@ -51,15 +95,15 @@ Dynamic Existentials do not cover all variety of possible Existentials types,
 but they represents a significant part of them.
 There are exists 4 kinds of Dynamic Existentials, and this proposal covers all 4 cases:
 
-- **Quasi Existentials**: special type which is known how to monotyped during a compile time
+- **Pseudo Dynamic Existentials**: special type which is known how to monotyped during a compile time
   and it is known during a compile time
 
   ::
   
     anytyped :: exists a. a
     anytyped = therefore @String in "Some small text"
-	
-  Quasi Existentials could be simplified to Ordinary types during a compile time.
+
+  Pseudo Dynamic Existentials could be simplified to Ordinary types during a compile time.
   
 - **Extractable Existentials**: special type which is could be checked during a compile time and 
   is known how to monotyped during a compile time but it is known during a runtime
@@ -70,7 +114,7 @@ There are exists 4 kinds of Dynamic Existentials, and this proposal covers all 4
 
     unE :: E -> exists a. [a]
     unE (MkE @e xs) = therefore @e in xs
-	
+
   Extractable Existentials allow to get rid of permanent wrap-unwrap if it was existentially wrapped once.
 
 - **Branched Existentials**: special type which is could be checked during a compile time but 
@@ -89,7 +133,7 @@ There are exists 4 kinds of Dynamic Existentials, and this proposal covers all 4
     deserialise :: String -> exists a. T a
     deserialise "int"  = therefore @Int  in MkInt
     deserialise "bool" = therefore @Bool in MkBool
-	
+
   Branched Existentials allow to get rid of most of dynamic types.
 
 - **Transit Existentials**: We could use existential typed values as
@@ -101,7 +145,7 @@ There are exists 4 kinds of Dynamic Existentials, and this proposal covers all 4
   
     someT :: exists a. T a
     someT = id $ deserialise "bool"
-	
+
   Transit Existentials are indirect existentials.
 
 
@@ -135,6 +179,19 @@ Syntax of ``therefore`` expression is similar to ``let`` expression.
 This expression is a magical one which lifts a type from terms to types, 
 which is the output type, which must be marked with ``exists`` quantifier.
 
+De facto this construction is a "depended" function, where 
+``(Type, Kind)`` type depends from term.
+
+We expect that a construction is desugaring into 
+::
+
+    therefore @a1 ... @am in expr 
+    ==
+    therefore @a1 in
+        therefore @a2 in
+            ...
+            therefore @am in 
+                expr
 
 Grammar
 ~~~~~~~
@@ -167,34 +224,57 @@ The grammar for ``therefore`` expression is added as follows for GHC's parser
         | 'therefore' '@' type1  {'@' typek} 'in' exp   ;-- NEW!
         | ……
 
-
 Hierarchal Substitution
 ~~~~~~~~~~~~~~~~~~~~~~~
 
 Right now we have next Hierarchal Substitution::
 
-    (Int :: k) ⊆ ∀(a :: k).a
+    (Int :: Type) ⊆ ∀(a :: Type).a
 
 We extend Hierarchal Substitution to next::
 
-    (Int :: k) ⊆ ∃(a :: k).a ⊆ ∀(b :: k).b
+    (Int :: Type) ⊆ ∃(a :: Type).a ⊆ ∀(b :: Type).b
 
 Update Type of Case
 ~~~~~~~~~~~~~~~~~~~
 
 Right now we have ``case`` expression, which allow to have any ``n`` branches,
-each of them has type ``tk1 tk2 ... tkn``.
-We expect that every type in column ``tki ~ tmi`` is equal.
-And it is an error if exist at least one pair such that ``tpi /~ tmi``
+each of them has type ``tk1 tk2 ... tkm``.
+::
 
-We extend this type.
-If exist at least one type pair in column such that ``(tpi :: kpi) /~ (tmi :: kmi)``, 
-but every kind  in column ``kpi ~ kmi`` is equal, the we change 
-ordinary ``i``-column type to existential variable.
+    foo :: t -> (t1 :: k1) (t2 :: k2) ... (tm :: km)
+    foo = \case
+	    pat1 -> expr1 :: (t11 :: k11) (t12 :: k12) ... (t1m :: k1m)
+	    pat2 -> expr2 :: (t21 :: k21) (t22 :: k22) ... (t2m :: k2m)
+	    .... -> .....
+	    pati -> expri :: (ti1 :: ki1) (ti2 :: ki2) ... (tim :: kim)
+	    .... -> .....
+	    patn -> exprn :: (tn1 :: kn1) (tn2 :: kn2) ... (tnm :: knm)
 
-Sure, if ``case`` requires ``j`` amount of existential variables,
-then each RHS part of each branch must consist ``therefore`` construction
-with exactly ``j`` amount of types.
+#. We expect that every branch has exactly same ``m`` amount of type application.
+   And it is an error if exist at least one branch has more or less amount of types.
+		
+#. We expect that every type **in column** ``tki ~ tmi ~ ti`` is equal.
+   And it is an error if exist at least one pair such that ``tpi /~ tmi``
+
+   We extend this sub-rule.
+   
+#. If exist at least one type pair in column such that they are different
+
+   ``(tpi :: kpi) /~ (tli :: kli) && kpi ~ kli``
+   
+   but every kind  in column ``kpi ~ kli ~ ki`` is equal, then we change 
+   ordinary ``i``-column type to be existential variable 
+   
+   ``foo :: t -> exists (ai :: ki).(t1 :: k1) (t2 :: k2) ... ai ...(tm :: km)`` 
+
+#. Same we do foreach column and found amount of existential variables:
+
+   ``foo :: t -> exists (aα :: kα) (aβ :: kβ) .. (aω :: kω).(t1 :: k1) (t2 :: k2) .. aα .. aβ .. aω ..(tm :: km)`` 
+
+#. Sure, if ``case`` requires ``j`` amount of existential variables,
+   then **each** RHS part of **each branch must consist** ``therefore`` construction
+   with exactly ``j`` amount of types.
 
 Core Language
 ~~~~~~~~~~~~~
