@@ -229,11 +229,11 @@ Hierarchal Substitution
 
 Right now we have next Hierarchal Substitution::
 
-    (Int :: Type) ⊆ ∀(a :: Type).a
+    (Int :: Type) ⊒ ∀(a :: Type).a
 
 We extend Hierarchal Substitution to next::
 
-    (Int :: Type) ⊆ ∃(a :: Type).a ⊆ ∀(b :: Type).b
+    (Int :: Type) ⊒ ∃(a :: Type).a ⊒ ∀(b :: Type).b
 
 Update Type of Case
 ~~~~~~~~~~~~~~~~~~~
