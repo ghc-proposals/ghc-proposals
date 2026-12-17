@@ -167,6 +167,28 @@ Let us take a closer look at each of these points.
 
     This discrepancy is slightly annoying from the language design standpoint.
 
+4.  **Consistency and Isomorphism with GADT Syntax**. 
+    In data declarations with traditional syntax and ``GADTs`` , 
+    we can add result type annotation after Data fields to specify type variables
+    describing GADT ::
+
+     data MyMaybe a =
+         Nothing
+       | JustInt  Int  :: MyMaybe Int
+       | JustBool Bool :: MyMaybe Bool
+       | JustChar Char :: MyMaybe Char
+       | Just a
+
+    Is just the same as with GADT Syntax(syntax through signatures):
+    ::
+
+     data MyMaybe a where
+         Nothing  :: MyMaybe a
+         JustInt  :: Int -> MyMaybe Int
+         JustBool :: Bool -> MyMaybe Bool
+         JustChar :: Char -> MyMaybe Char
+         Just     :: a -> MyMaybe a
+
 
 Proposed Change Specification
 -----------------------------
