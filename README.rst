@@ -501,20 +501,20 @@ The current members
 The current members, including their GitHub handle, when they joined first,
 when their term last renewed, when their term expires and their role, are:
 
-===============  =========================  =====================================================  =======  =======  =======  =========
-Avatar           Full name                  GitHub handle                                          Joined   Renewed  Expires  Role
-===============  =========================  =====================================================  =======  =======  =======  =========
-|simonmar|       Simon Marlow               `@simonmar <https://github.com/simonmar>`_             2017/02  2024/02  2027/02  co-chair/secretary
-|simonpj|        Simon Peyton-Jones         `@simonpj <https://github.com/simonpj>`_               2017/02  2024/02  2027/02  co-chair
-|adamgundry|     Adam Gundry                `@adamgundry <https://github.com/adamgundry/>`_        2022/10  2025/12  2028/12  member
-|maralorn|       Malte Ott                  `@maralorn <https://github.com/maralorn/>`_            2024/03  -        2027/03  member
-|Tritlo|         Matthías Páll Gissurarson  `@Tritlo <https://github.com/Tritlo>`_                 2024/03  -        2027/03  member
-|erikd|          Erik de Castro Lopo        `@erikd  <https://github.com/erikd>`_                  2024/05  -        2027/05  member
-|JakobBruenker|  Jakob Brünker              `@JakobBruenker <https://github.com/JakobBruenker>`_   2024/05  -        2027/05  member
-|sgraf812|       Sebastian Graf             `@sgraf812 <https://github.com/sgraf812>`_             2024/05  -        2027/05  member
-|noughtmare|     Jaro Reinders              `@noughtmare <https://github.com/noughtmare>`_         2025/12  -        2028/12  member
-|alt-romes|      Rodrigo Mesquita           `@alt-romes <https://github.com/alt-romes>`_           2025/12  -        2028/12  member
-===============  =========================  =====================================================  =======  =======  =======  =========
+================  =========================  ======================================================  =======  =======  =======  ==================
+Avatar            Full name                  GitHub handle                                           Joined   Renewed  Expires  Role
+================  =========================  ======================================================  =======  =======  =======  ==================
+|simonmar|        Simon Marlow               `@simonmar <https://github.com/simonmar>`_              2017/02  2024/02  2027/02  co-chair/secretary
+|simonpj|         Simon Peyton-Jones         `@simonpj <https://github.com/simonpj>`_                2017/02  2024/02  2027/02  co-chair
+|adamgundry|      Adam Gundry                `@adamgundry <https://github.com/adamgundry/>`_         2022/10  2025/12  2028/12  member
+|maralorn|        Malte Ott                  `@maralorn <https://github.com/maralorn/>`_             2024/03  -        2027/03  member
+|Tritlo|          Matthías Páll Gissurarson  `@Tritlo <https://github.com/Tritlo>`_                  2024/03  -        2027/03  member
+|erikd|           Erik de Castro Lopo        `@erikd  <https://github.com/erikd>`_                   2024/05  -        2027/05  member
+|NoelleBruenker|  Noelle Brünker             `@NoelleBruenker <https://github.com/NoelleBruenker>`_  2024/05  -        2027/05  member
+|sgraf812|        Sebastian Graf             `@sgraf812 <https://github.com/sgraf812>`_              2024/05  -        2027/05  member
+|noughtmare|      Jaro Reinders              `@noughtmare <https://github.com/noughtmare>`_          2025/12  -        2028/12  member
+|alt-romes|       Rodrigo Mesquita           `@alt-romes <https://github.com/alt-romes>`_            2025/12  -        2028/12  member
+================  =========================  ======================================================  =======  =======  =======  ==================
 
 .. |adamgundry| image:: https://github.com/adamgundry.png?size=24
 .. |aspiwack| image:: https://github.com/aspiwack.png?size=24
@@ -526,7 +526,7 @@ Avatar           Full name                  GitHub handle                       
 .. |maralorn| image:: https://github.com/maralorn.png?size=24
 .. |Tritlo| image:: https://github.com/Tritlo.png?size=24
 .. |erikd| image:: https://github.com/erikd.png?size=24
-.. |JakobBruenker| image:: https://github.com/JakobBruenker.png?size=24
+.. |NoelleBruenker| image:: https://github.com/NoelleBruenker.png?size=24
 .. |sgraf812| image:: https://github.com/sgraf812.png?size=24
 .. |noughtmare| image:: https://github.com/noughtmare.png?size=24
 .. |alt-romes| image:: https://github.com/alt-romes.png?size=24
