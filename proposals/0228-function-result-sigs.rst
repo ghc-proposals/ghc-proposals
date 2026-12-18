@@ -167,6 +167,49 @@ Let us take a closer look at each of these points.
 
     This discrepancy is slightly annoying from the language design standpoint.
 
+4.  **Consistency and Isomorphism with GADT Syntax** 
+    and makes traditional-like syntax more consistent and universal.
+
+    It becomes possible to express GADT using traditional-like syntax 
+    in a convenient, intuitive, understandable way.
+
+    Especially because neither the Haskell98 nor Haskell2010 language standard specification 
+    supports GADT syntax (syntax through signatures)!
+    GADT syntax was designed as an alternative to traditional syntax, 
+    because "with traditional syntax it is not possible to express GADT"!
+    Not vice versa!
+
+    In data declarations with traditional syntax and ``GADTs`` , 
+    we can add result type annotations after Data fields to specify type variables
+    describing the GADT. ::
+
+     data MyMaybe a =
+         Nothing
+       | JustInt  Int  :: MyMaybe Int
+       | JustBool Bool :: MyMaybe Bool
+       | JustChar Char :: MyMaybe Char
+       | Just a
+
+    This is just the same as with GADT Syntax (syntax through signatures):
+    ::
+
+     data MyMaybe a where
+         Nothing  :: MyMaybe a
+         JustInt  :: Int -> MyMaybe Int
+         JustBool :: Bool -> MyMaybe Bool
+         JustChar :: Char -> MyMaybe Char
+         Just     :: a -> MyMaybe a
+
+    Additionally, traditional-like syntax becomes handy when fewer than half of 
+    data constructors are specialized types.
+    ::
+
+      data MyData a = Constr1 a
+                  | Constr2 a a
+                  | Constr3 (MyData a)
+                  | ...
+                  | ConstrN Int :: MyData Int
+
 
 Proposed Change Specification
 -----------------------------
