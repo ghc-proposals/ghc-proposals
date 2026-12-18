@@ -324,7 +324,7 @@ Feature                              Changed software   Number of weeks
 ==================================   ================   ===============
 Module references with unit IDs      GHCi               2
 Module references with unit ranges   GHCi               3
-Module references with unit ranges   ``cabal``          1
+Module references with unit ranges   ``cabal``          3
 ==================================   ================   ===============
 
 We expect the follow-up maintenance cost to be low, since these new
