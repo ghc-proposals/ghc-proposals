@@ -93,7 +93,7 @@ Unit IDs
 Unit ranges
     Unit ranges shall follow the same syntax as unit specifiers. A unit
     range constraint shall be satisfied by a unit exactly if the unit
-    range is equal to or a prefix [#prefix]_ of one of the unit
+    range is equal to or a prefix [#prefix]_ of one of the unit
     specifiers associated with this unit. A unit range that covers
     several units is allowed in a module reference if the module
     reference is unambiguous, that is, only one of the covered units
@@ -456,6 +456,6 @@ Writing this proposal has been funded by Well-Typed and Mercury.
 .. rubric:: Footnotes
 
 .. [#prefix] When using the term “prefix”, we refer to the view of unit
-             ranges and specifiers as lists of fields, not lists of
-             characters. Therefore, we do not consider ``fit`` a prefix
-             of ``fittest`` but do consider it a prefix of ``fit:test``.
+     ranges and specifiers as lists of fields, not lists of characters.
+     Therefore, we do not consider ``fit`` a prefix of ``fittest`` but
+     do consider it a prefix of ``fit:test``.
