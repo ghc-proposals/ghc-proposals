@@ -13,10 +13,79 @@ Module Disambiguation in GHCi
 
 
 Modules can be referenced in GHCi commands by their names only. However,
-module names can be ambiguous, especially when using multiple home
-units. We want to enable users to amend any ambiguous module name with a
-constraint on which units may provide the desired module in order to
-make module referencing unambiguous.
+module names can be ambiguous, for example when a GHCi session involves
+independently developed libraries that have module names in common or
+multiple executables, each of which has a module named ``Main``. We want
+to enable GHCi users to amend any ambiguous module name with a
+specification of where the desired module may come from in order to make
+module referencing unambiguous.
+
+
+Background
+==========
+
+Module names are intended to unambigously identify modules. Therefore,
+import declarations use module names for referencing the modules that
+shall be imported. [#package-imports]_ However, GHC as well as Cabal
+(which we use for motivating this proposal) can tolerate module name
+ambiguity to some degree. This ability is closely linked to how these
+tools handle groups of modules.
+
+
+GHC
+---
+
+GHC organizes code into *units*. A unit is a group of modules that has
+been or is being compiled. There may be more than one unit for a certain
+group of modules, because compilation settings may differ. These
+settings include the choice of other units for satisfying dependencies.
+There are two kinds of units involved in a compilation session or
+interactive session:
+
+* *Home units* are those units that are being compiled or, in the case
+  of an interactive session, have been compiled for use in this session.
+
+* *External units* are those units that have been compiled earlier and
+  are now used to satisfy dependencies.
+
+A module in some home unit can only import modules that are part of this
+home unit or of a unit that is used to satisfy this home unit’s
+dependencies. A module name in an import declaration must be unambiguous
+across these units but can be ambiguous globally. This makes it
+possible, for example, to have a session where each of several
+independent home units contains a ``Main`` module or where modules from
+different external units have the same name but no two of these external
+units are used by a single home unit.
+
+Each unit is identified by a *unit ID*, which is a string. Internally,
+GHC references each module by a pair of its name and the ID of the unit
+that contains it.
+
+
+Cabal
+-----
+
+Cabal organizes code into *packages*, each of which is identified by a
+name and a version. A package consists of *components*, which in turn
+contain modules. Each component has a package-local name and is of one
+of the following types:
+
+* Library
+* Executable
+* Test suite
+* Benchmark
+
+Often, a package contains a single library or executable and no other
+components. In such a situation, the single component is typically left
+unnamed by the developer, in which case Cabal uses the package name as
+the name of the component.
+
+When Cabal invokes GHC, the components that shall be compiled become the
+home units of the GHC session, and further components that are used to
+satisfy dependencies become the external units. The ID of any
+Cabal-built unit is chosen by Cabal. It contains the name and version of
+the package and the type and name of the component as well as other
+information, often a hash.
 
 
 Motivation
@@ -454,6 +523,12 @@ Writing this proposal has been funded by Well-Typed and Mercury.
 
 
 .. rubric:: Footnotes
+
+.. [#package-imports] GHC supports the ``PackageImports`` extension,
+     which allows for module references that do not consist of module
+     names only. However, this extension was introduced only as a
+     preliminary solution to some particular issue, is not recommended
+     for general use, and may be deprecated in the future.
 
 .. [#prefix] When using the term “prefix”, we refer to the view of unit
      ranges and specifiers as lists of fields, not lists of characters.
