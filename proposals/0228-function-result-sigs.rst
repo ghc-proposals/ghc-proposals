@@ -186,10 +186,10 @@ Let us take a closer look at each of these points.
     Format is next: ::
 
       data DataType params 
-            = DataConstr1 <args> : r1 -- r1 is a resutl type
-            | DataConstr2 <args> : r2
+            = DataConstr1 <args> :: r1 -- r1 is a resutl type
+            | DataConstr2 <args> :: r2
             ...
-            | DataConstrN <args> : rN
+            | DataConstrN <args> :: rN
             
     Example of data declaration looks with optional result type annotations
     ::
