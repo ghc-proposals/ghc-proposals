@@ -334,6 +334,19 @@ Alternatives
 
 The primary alternative is the "status quo".
 
+Alternative separator
+~~~~~~~~~~~~~~~~~~~~~~
+
+We prefer ``|-`` separator instead form ``|`` 
+(which "should" be reused for instance guards, like in closed proposal 56
+`Instance apartness guards
+<https://github.com/ghc-proposals/ghc-proposals/pull/56>`_
+).
+
+The ``|-`` separator for classes is discussed in the proposal 767 
+`Improved syntax for Pattern Synonyms Signatures
+<https://github.com/ghc-proposals/ghc-proposals/pull/767>`_ .
+And if the proposal would be accepted, then it is better to reuse the separator here.
 
 Unresolved Questions
 ----------------------
