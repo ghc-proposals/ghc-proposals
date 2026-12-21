@@ -179,9 +179,20 @@ Let us take a closer look at each of these points.
     because "with traditional syntax it is not possible to express GADT"!
     Not vice versa!
 
-    In data declarations with traditional syntax and ``GADTs`` , 
-    we can add result type annotations after Data fields to specify type variables
-    describing the GADT. ::
+    In data declarations with traditional syntax and ``GADTs`` extension, 
+    we can add result type annotations after Data fields in LHS to specify type variables
+    describing the GADT. 
+
+    Format is next: ::
+
+      data DataType params 
+            = DataConstr1 <args> : r1 -- r1 is a resutl type
+            | DataConstr2 <args> : r2
+            ...
+            | DataConstrN <args> : rN
+            
+    Example of data declaration looks with optional result type annotations
+    ::
 
      data MyMaybe a =
          Nothing
