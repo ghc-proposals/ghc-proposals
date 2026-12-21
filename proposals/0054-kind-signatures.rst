@@ -22,8 +22,8 @@ For example::
   type family Id x where
     Id x = x
 
-  type C :: (k -> Type) -> k -> Constraint
   class C a b where
+    class :: (k -> Type) -> k -> Constraint
     f :: a b
 
   type TypeRep :: forall k. k -> Type
@@ -62,11 +62,26 @@ wildcards).
 Proposed Change Specification
 -----------------------------
 
-1. Introduce a new top-level declaration form ::
+#. Standalone kind signatures are enabled with the extension ``-XStandaloneKindSignatures``.
 
-     type <name_1> , ... , <name_n> :: <kind>
+#. Introduce a new top-level declaration form ::
 
-   (where ``n >= 1``) It is distinguishable from a type synonym by the lack of an ``=`` on the line. A
+     [type] <name_1> , ... , <name_n> :: <kind>
+
+   (where ``n >= 1``) 
+
+   Keyword ``type`` is **optional**.
+   ::
+
+      -- with keyword "type"
+      type MonoTagged :: Type -> Type -> Type
+      data MonoTagged t x = MonoTagged x
+
+      -- same without keyword "type"
+      MonoTagged :: Type -> Type -> Type
+      data MonoTagged t x = MonoTagged x
+   
+   It is distinguishable from a type synonym by the lack of an ``=`` on the line. A
    type-level declaration with a standalone kind signature may use polymorphic recursion;
    one without is considered to have an inferred kind and may not use polymorphic recursion. One signature can apply to many names, just like a type signature.
 
@@ -74,11 +89,35 @@ Proposed Change Specification
    is done before ever examining the full declaration, just like how GHC treats type
    signatures.
 
-   Associated types may not be given standalone kind signatures. (See "Costs and Drawbacks" for discussion.)
+#.  Associated types require the **absent** keyword ``type`` in standalone kind signatures!
+    ::
 
-   Standalone kind signatures are enabled with the extension ``-XStandaloneKindSignatures``.
+      class C1 a where
+      
+          T :: Type -> Type
+          type T a
 
-2. With ``-XExtendedForAllScope``, type variables ``tvs`` bound in the
+#.  Associated self-referential kind signature for classes with ``TypeFamilies``
+    ::
+
+      class C2 a b where
+          class :: (k -> Type) -> k -> Constraint
+          
+          f :: a b
+
+    The kind-name ``k`` is bounded to parent class without ``-XExtendedForAllScope`` extension.
+
+#.  Deprecated out-kind signature for classes!
+    ::
+      -- Warning: DEPRECATED
+      type C :: (k -> Type) -> k -> Constraint
+      
+      class C2 a b where
+          f :: a b
+
+    Out-kind signatures for classes intersect Class Namespace with Type Namespace, and this should be forbidden.
+
+#. With ``-XExtendedForAllScope``, type variables ``tvs`` bound in the
    outermost ``forall tvs.`` in a standalone kind signature also scope over the
    type declaration, as if bound by ``@``-binders: ::
 
@@ -162,9 +201,9 @@ Proposed Change Specification
        --                ^^
        --                implicit @-binder arising from the use of ExtendedForAllScope
 
-  * **GADTs and type families**. Just like explicit ``@``-binders, implicit
-    ``@``-binders arising from ``ExtendedForAllScope`` do not scope over GADT
-    constructor declarations or type family instances::
+   * **GADTs and type families**. Just like explicit ``@``-binders, implicit
+     ``@``-binders arising from ``ExtendedForAllScope`` do not scope over GADT
+     constructor declarations or type family instances::
 
       type G :: forall k. k -> Type
       data G (a :: k) where     -- the `k` is in scope here (type declaration header)
@@ -174,13 +213,13 @@ Proposed Change Specification
       type family F (a :: k) where    -- the `k` is in scope here (type declaration header)
         F ... = ...                   -- the `k` is /not/ in scope here (type family instance)
 
-3. Introduce a new extension ``-XCUSKs``, on by default, that detects CUSKs as they
+#. Introduce a new extension ``-XCUSKs``, on by default, that detects CUSKs as they
    currently exist. A CUSK will be treated identically to a standalone kind signature.
 
    When ``-XNoCUSKs`` is specified, only a standalone kind signature enables
    polymorphic recursion.
 
-4. Plan to turn ``-XCUSKs`` off by default in GHC 8.8 and to remove it sometime thereafter.
+#. Plan to turn ``-XCUSKs`` off by default in GHC 8.8 and to remove it sometime thereafter.
 
 Effect and Interactions
 -----------------------
@@ -223,42 +262,6 @@ The hardest part will be complicating the code in TcTyClsDecls, which is already
 involved; however, I don't think this change will be invasive, as it will just affect the
 code that currently checks for CUSKs.
 
-Associated Types
-~~~~~~~~~~~~~~~~
-
-This proposal excludes signatures on associated types, as it was unclear how
-best to choose a candidate from the design space.
-
-If we had standalone kind signatures for associated types, would they look
-
-… like this? (OUT) ::
-
- type T :: Type -> Type
- class C a where
-   type T a
-
-… or like this? (IN) ::
-
- class C a where
-   type T :: Type -> Type
-   type T a
-
-The (IN) variant is syntactically ambiguous::
-
- class C a where
-   type T :: a   -- standalone kind signature?
-   type T :: a   -- declaration header?
-
-The (OUT) variant does not suffer from this issue, but it might not be the
-direction in which we want to take Haskell: we seek to unify type families and
-functions, and, by extension, associated types with class methods. And yet we
-give class methods their signatures inside the class, not outside. Neither do
-we have the counterpart of ``InstanceSigs`` for standalone kind signatures.
-
-The need for signatures for associated types is less pressing (they cannot be
-recursive, because instances are independent of the family declaration), and so
-we live without associated type signatures until a clear design presents
-itself.
 
 Alternatives
 ------------
