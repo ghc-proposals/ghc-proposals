@@ -34,13 +34,13 @@ Most of the time, class method composition is better than their integration.
         show = ...
         read = ...
 
-Sometimes, if ``ConstraintSynonymInInstances`` is used, then
+Sometimes, if ``LiberalConstraintSynonyms`` is used, then
 you don't need to rewrite instances at all!
 ::
 
     type ShowRead a = (Show a, Read a)
 
-    -- with ConstraintSynonymInInstances extension
+    -- with LiberalConstraintSynonyms extension
     instance ShowRead SomeData where
         show = ...
         read = ...
