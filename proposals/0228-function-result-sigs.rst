@@ -183,7 +183,7 @@ Let us take a closer look at each of these points.
     we can add result type annotations after Data fields in LHS to specify type variables
     describing the GADT. 
 
-    Format is next (we ignore here ``<forallsj> <contextj>`` before each Data Constructors): ::
+    Format is next (we ignore here ``<forallsj> <contextj>`` before each Data Constructor): ::
 
       data DataType <params>
              = DataConstr1 <args1> :: r1 -- r1 is a resutl type
