@@ -167,68 +167,6 @@ Let us take a closer look at each of these points.
 
     This discrepancy is slightly annoying from the language design standpoint.
 
-4.  **Consistency and Isomorphism with GADT Syntax** 
-    and making traditional-like syntax more consistent and universal.
-
-    It becomes possible to express GADT using traditional-like syntax 
-    in a convenient, intuitive, understandable way.
-    This step closes the last gap between traditional / GADT syntax for data declaration!
-    And this makes traditional syntax for data declarations fully isomorphic to GADT Syntax!
-
-    Especially because neither the Haskell98 nor Haskell2010 language standard specification 
-    supports GADT syntax (syntax through signatures)!
-    GADT syntax was designed as an alternative to traditional syntax, 
-    because "with traditional syntax it is not possible to express GADT"!
-    Not vice versa!
-
-    GADTs are different from ordinary ADTs in one way -
-    GADTs have specialized result types for some constructors.
-
-    In data declarations with traditional syntax and ``GADTs`` extension, 
-    we can add result type annotations after Data fields in LHS to specify type variables
-    describing the GADT. 
-
-    Format is next (we ignore here ``<forallsj> <contextj>`` before each Data Constructor): ::
-
-      data DataType <params>
-             = DataConstr1 <args1> :: r1 -- r1 is a resutl type
-             | DataConstr2 <args2> :: r2
-              ...
-             | DataConstrN <argsN> :: rN
-
-    Result type annotations allow writing more specialized result types 
-    than a most generalized one. That converts an ADT into a GADT.
-    
-    An example of a data declaration with specialized result type annotations.
-    ::
-
-     data MyMaybe a
-       =  Nothing
-       | JustInt  Int  :: MyMaybe Int
-       | JustBool Bool :: MyMaybe Bool
-       | JustChar Char :: MyMaybe Char
-       | Just a
-
-    This is just the same as with GADT Syntax (syntax through signatures):
-    ::
-
-     data MyMaybe a where
-         Nothing  :: MyMaybe a
-         JustInt  :: Int -> MyMaybe Int
-         JustBool :: Bool -> MyMaybe Bool
-         JustChar :: Char -> MyMaybe Char
-         Just     :: a -> MyMaybe a
-
-    Additionally, traditional-like syntax becomes handy when fewer than half of 
-    data constructors are specialized types.
-    ::
-
-      data MyData a = Constr1 a
-                  | Constr2 a a
-                  | Constr3 (MyData a)
-                  | ...
-                  | ConstrN Int :: MyData Int
-
 
 Proposed Change Specification
 -----------------------------
@@ -252,15 +190,6 @@ The change is to add an optional type annotation::
            | ( funlhs' ) apat {apat}
 
   funlhs -> funlhs' [:: type]
-
-The change to add return type annotations to data declarations with traditional syntax::
-
-  topdecl -> ……
-           | 'data' [context '=>'] simpletype ['=' constrs | 'where' datasigs] [deriving]
-
-  constrs -> constrDecl1 {'|' constrDeclN} 
-
-  constrDecl -> [foralls] [context '=>'] constr ['::' atype]
 
 Semantics
 ~~~~~~~~~
@@ -387,10 +316,8 @@ The function result signatures are already a part of the ``Parser.y`` grammar,
 and a validation step rejects them. This check will be removed, and ``FunBind``
 extended with a result type.
 
-*[Ammend 254]* I, John Ericson (@Ericson2314), started GHC MR `!1474`_, which makes GHC's division of pattern and function bindings match the spec.
+I, John Ericson (@Ericson2314), started GHC MR `!1474`_, which makes GHC's division of pattern and function bindings match the spec.
 I will attempt to finish it, probably after the 8.10 fork.
 While it may not be necessary, it is probably the best way to ensure that `f :: a = ...` works according to the proposal and not the alternative.
-
-*[Ammend 784]* The author cannot implement this proposal.
 
 .. _`!1474`: https://gitlab.haskell.org/ghc/ghc/merge_requests/1474
