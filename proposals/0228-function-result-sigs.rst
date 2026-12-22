@@ -245,6 +245,15 @@ The change is to add an optional type annotation::
 
   funlhs -> funlhs' [:: type]
 
+The change to add return type annotations to data declarations with traditional syntax::
+
+  topdecl -> ……
+           | 'data' [context '=>'] simpletype ['=' constrs | 'where' datasigs] [deriving]
+
+  constrs -> constrDecl1 {'|' constrDeclN} 
+
+  constrDecl -> [foralls] [context '=>'] constr ['::' atype]
+
 Semantics
 ~~~~~~~~~
 
