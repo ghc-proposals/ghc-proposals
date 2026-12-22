@@ -23,32 +23,32 @@ Neither the Haskell98 nor Haskell2010 language standard specification supports
 GADT syntax (syntax through signatures)!
 New syntax was designed because "with traditional syntax it is not possible to express GADT"!
 
-The result type annotations was added to Haskell itself with 228 Proposal.
+The result type annotations were added to Haskell itself with Proposal 228.
 
 Traditional syntax for data declaration is still widely used.
 And it would be fair to support traditional-like syntax.
-It is possible to declare any data declaration with a traditional-like syntax, except GADTs.
+It is possible to declare any data with a traditional-like syntax, except GADTs.
 
-And now it becomes possible to express GADT using traditional-like syntax 
+And now it becomes possible to express GADTs using traditional-like syntax 
 in a convenient, intuitive, understandable way with result type annotations.
 
 This step closes the last gap between traditional / GADT syntax for data declaration!
 And this makes traditional syntax for data declarations fully isomorphic to GADT Syntax!
 
-So, in summary "That's one small change for GADTs, one giant leap for unification 
+So, in summary, "That's one small change for GADTs, one giant leap for unification 
 traditional-like syntax and syntax through signatures for data declarations!" [modified citation]
 
 GADTs are different from ordinary ADTs in one way -
-GADTs have specialized result types at least for one data constructor, 
-while ordinary ADTs has one most generalized result type for each data constructor.
+GADTs have specialized result types at least for one or more data constructors, 
+while ordinary ADTs have one most generalized result type for each data constructor.
 
-This proposal suggests changes in data declarations with traditional syntax and ``GADTs`` extension.
-It allow adding result type annotations after Data fields (or Record fields) in LHS part of declaration.
-It also allow writing result type annotations with more specialized result types, specifying type variables.
-And this "converts" ADT to GADT!
+This proposal suggests changes in data declarations with traditional syntax and the ``GADTs`` extension.
+It allows adding result type annotations after Data fields (or Record fields) in the LHS part of the declaration.
+It also allows writing result type annotations with more specialized result types, specifying type variables.
+And this "converts" an ADT to a GADT!
 
 So, with this proposal, we allow explicitly writing return type annotations 
-(and make return type more specialized)
+(and make return types more specialized)
 to any data constructor after data or record fields after the ``::`` signature separator
 in traditional-like syntax for data declarations.
 ::
