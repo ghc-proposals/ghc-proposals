@@ -51,6 +51,13 @@ So, with this proposal, we allow explicitly writing return type annotations
 (and make return type more specialized)
 to any data constructor after data or record fields after the ``::`` signature separator
 in traditional-like syntax for data declarations.
+::
+    -- we ignore here ``<forallsj> <contextj>`` before each Data Constructor
+    data DataType <params>
+       = DataConstr1 <args> :: r1 -- r1 is a resutl type
+       | DataConstr2 <args> :: r2
+         ...
+       | DataConstrN <args> :: rN
 
 For example :
 ::
