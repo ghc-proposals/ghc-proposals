@@ -181,8 +181,8 @@ Let us take a closer look at each of these points.
     because "with traditional syntax it is not possible to express GADT"!
     Not vice versa!
 
-    GADTs are different from ordinary ADTs in a one way -
-    GADT has specialized result type for some constructors.
+    GADTs are different from ordinary ADTs in one way -
+    GADTs have specialized result types for some constructors.
 
     In data declarations with traditional syntax and ``GADTs`` extension, 
     we can add result type annotations after Data fields in LHS to specify type variables
@@ -196,8 +196,10 @@ Let us take a closer look at each of these points.
               ...
              | DataConstrN <argsN> :: rN
 
-    Result type annotations allows writing specialized result types, which is a describing GADT.
-    An example for data declaration with specialized result type annotations
+    Result type annotations allow writing more specialized result types 
+    than a most generalized one. That converts an ADT into a GADT.
+    
+    An example of a data declaration with specialized result type annotations.
     ::
 
      data MyMaybe a
