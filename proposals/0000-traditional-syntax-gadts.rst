@@ -40,7 +40,7 @@ traditional-like syntax and syntax through signatures for data declarations!" [m
 
 GADTs are different from ordinary ADTs in one way -
 GADTs have specialized result types at least for one or more data constructors, 
-while ordinary ADTs have one most generalized result type for each data constructor.
+while ordinary ADTs have one common most generalized result type for each data constructor.
 
 This proposal suggests changes in data declarations with traditional syntax and the ``GADTs`` extension.
 It allows adding result type annotations after Data fields (or Record fields) in the LHS part of the declaration.
@@ -94,7 +94,7 @@ data constructors have specialized return types.
 Proposed Change Specification
 -----------------------------
 
-This proposal suggests to change ``GADTs`` extension and does not introduce a new extension.
+This proposal suggests changing the ``GADTs`` extension and does not introduce a new extension.
 
 With this change, we could explicitly write a more specialized return type 
 to any data constructor with data fields (or record fields) after the ``::`` signature separator
