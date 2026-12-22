@@ -54,7 +54,7 @@ in traditional-like syntax for data declarations.
 ::
     -- we ignore here ``<forallsj> <contextj>`` before each Data Constructor
     data DataType <params>
-       = DataConstr1 <args> :: r1 -- r1 is a resutl type
+       = DataConstr1 <args> :: r1 -- r1 is a result type
        | DataConstr2 <args> :: r2
          ...
        | DataConstrN <args> :: rN
