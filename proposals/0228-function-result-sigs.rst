@@ -168,16 +168,21 @@ Let us take a closer look at each of these points.
     This discrepancy is slightly annoying from the language design standpoint.
 
 4.  **Consistency and Isomorphism with GADT Syntax** 
-    and makes traditional-like syntax more consistent and universal.
+    and making traditional-like syntax more consistent and universal.
 
     It becomes possible to express GADT using traditional-like syntax 
     in a convenient, intuitive, understandable way.
+    This step closes the last gap between traditional / GADT syntax for data declaration!
+    And this makes traditional syntax for data declarations fully isomorphic to GADT Syntax!
 
     Especially because neither the Haskell98 nor Haskell2010 language standard specification 
     supports GADT syntax (syntax through signatures)!
     GADT syntax was designed as an alternative to traditional syntax, 
     because "with traditional syntax it is not possible to express GADT"!
     Not vice versa!
+
+    GADTs are different from ordinary ADTs in a one way -
+    GADT has specialized result type for some constructors.
 
     In data declarations with traditional syntax and ``GADTs`` extension, 
     we can add result type annotations after Data fields in LHS to specify type variables
@@ -190,12 +195,13 @@ Let us take a closer look at each of these points.
              | DataConstr2 <args2> :: r2
               ...
              | DataConstrN <argsN> :: rN
-            
-    Example of data declaration looks with optional result type annotations
+
+    Result type annotations allows writing specialized result types, which is a describing GADT.
+    An example for data declaration with specialized result type annotations
     ::
 
-     data MyMaybe a =
-         Nothing
+     data MyMaybe a
+       =  Nothing
        | JustInt  Int  :: MyMaybe Int
        | JustBool Bool :: MyMaybe Bool
        | JustChar Char :: MyMaybe Char
