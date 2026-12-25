@@ -350,7 +350,8 @@ The ``|-`` separator for classes is discussed in the proposal 767
 <https://github.com/ghc-proposals/ghc-proposals/pull/767>`_ .
 And if the proposal would be accepted, then it is better to reuse the separator here.
 
-We could also use the a separator ``||-``, ``?`` or other.
+We could also use other separator, like ``||-``, ``?``, ...
+We could also use other keyword, like ``hiding``, ``if`` , ...
 
 Unresolved Questions
 ----------------------
