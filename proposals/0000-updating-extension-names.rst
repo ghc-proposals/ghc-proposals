@@ -452,6 +452,8 @@ Reasons for renaming
 
    So, **the new name** ``RecordFieldsPuns`` **is chosen.**
 
+   (go to table_)
+
    .. _rn-25:
 
 #. *Current name:* ``NumDecimals`` 
