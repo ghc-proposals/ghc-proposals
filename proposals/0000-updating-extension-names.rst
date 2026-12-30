@@ -91,10 +91,11 @@ US variant language extension has **an alternate name**: *the British one.*
 Adding an alternate name means adding literally just 1 line of code in GHC.
 It is change ``extensionAlternateNames`` function at ``compiler/GHC/Driver/Flags.hs``
 
-This proposal suggests adding extension alternate names to current names.
+This proposal suggests adding extension alternate names to current names for 
+GHC 9.+ and 10.+ versions.
 
 And for GHC 10.+ versions in Stage 2, names will be swapped,
-Old names will become alternate names to new names.
+old names will become alternate names to new names.
 
 User Guide Documentation Cleaning
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
