@@ -545,7 +545,7 @@ Reasons for renaming
 
    So, **the new name** ``Templates`` **is chosen.**
 
-   ``TemplateHaskellQuotes`` is about using quasi-qoutes for qute-templates.
+   ``TemplateHaskellQuotes`` is about using quasi-qoutes for quote-templates.
 
    So, **the new name** ``QuasiQuotedTemplates`` **is chosen.**
 
