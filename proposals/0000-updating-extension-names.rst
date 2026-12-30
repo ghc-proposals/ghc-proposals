@@ -62,7 +62,7 @@ Most people just use mnemonics to remember all the names of extensions.
 But it is too many of them now to remember well every name.
 
 The time comes to make all extension names meaningful! To avoid confusion 
-for newcomers and make navigation easier for skilled Haskellers.
+for newcomers and make extensions navigation easier for skilled Haskellers.
 
 Even though this proposal looks controversial at first glance, it is quite minimalistic.
 
