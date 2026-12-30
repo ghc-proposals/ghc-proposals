@@ -33,29 +33,29 @@ GHC supports 136 extensions (which are described in
 - ``QualifiedStrings``
 - ``StringInterpolation``
 
-Some extension names are meaningful! About 2/3 of all extension names.
+Hopefully, some extension names are meaningful! About 2/3 of all extension names.
 If someone wakes me up at 3 AM and asks me what extension ``ApplicativeDo`` means,
 I reply that it allows a ``do`` syntax for ``Applicative``, not for ``Monad``.
 
-Some extension names are meaningless!
+But some extension names are meaningless!
 If someone awakes me up at 3 AM and asks me what the extension ``TypeAbstractions`` means,
 I reply that it is "some abstraction" over type, so maybe this is about **Kinds**.
 And what about ``TransformListComp``?
 
-Some extension names are duplicated!
+Confusingly, some extension names are duplicated!
 What is the difference between ``DisambiguateRecordFields`` and ``DuplicateRecordFields``?
 
-Some extension names have broken terminology, which pollutes all the documentation!
+Even worse, some extension names have broken terminology, which pollutes all the documentation!
 Types are not linear in the ``LinearTypes`` extension!
 Types are no guards in the ``PatternGuards`` extension!
 There is no existential quantifier ``exists a.`` / ``∃a.`` in the ``ExistentialQuantification`` extension!
 And it is not about synonyms of patterns in the ``PatternSynonyms`` extension.
 
-Some related extension looks like unrelated!
+Unfortunately, some related extensions look unrelated!
 Is ``BangPatterns`` retated to ``Strict`` or not?
 And what about ``ImplicitStagePersistence`` and ``ExplicitLevelImports``?
 
-Some unrelated extension looks like related!
+And vice versa, some unrelated extensions look related!
 For example ``OverloadedRecordDot`` and ``OverloadedStrings`` and many otheres.
 
 Most people just use mnemonics to remember all the names of extensions.
