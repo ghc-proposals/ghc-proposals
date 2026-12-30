@@ -120,58 +120,61 @@ The table of new and current extension names in alphabetical order:
 ===========================  ================================== ================
 Current Extension name       New Extension name                 Reason number
 ===========================  ================================== ================
-AllowAmbiguousTypes          AmbiguousTypes                     1
-BangPatterns                 StrictPatterns                     2 (*see* 35)
-DataKinds                    DataKindPromotion                  3
-DefaultSignatures            DefaultedClassMethods              4
-DisambiguateRecordFields     HomoTypedDuplicateRecFields        5
-DuplicateRecordFields        HeteroTypedDuplicateRecFields      6 (*see* 5)
-ExistentialQuantification    ExistentialForAll                  7
-ExtendedDefaultRules         LiberalDefaultDecls                8
-ExtendedLiterals             SuffixedLiterals                   9
-FieldSelectors               RecordFieldSelectors               10
-ForeignFunctionInterface     FFI                                11
-FunctionalDependencies       ClassFunDependencies               12
-GADTSyntax                   SignaturedDataDecls                13
-ImplicitParams               ContextLiftedFunctions             14
-ImplicitStagePersistence     ImplicitMixedLevelsPersistence     15
-ImportShadowing              ImplicitShadowableImport           16
-InstanceSigs                 InstanceMethodSignatures           17
-KindSignatures               KindAnnotations                    18
-LazyFieldAnnotations         ExplicitLazyDataFields             19 (*see* 35)
-LinearTypes                  LinearConsumption                  20
-MagicHash                    HashSuffixedNames                  21
-MeaningfulMainReturn         ExitCodedMainReturn                22
-NamedDefaults                ClassSpecializedDefaultDecls       23
-NamedFieldPuns               RecordFieldsPuns                   24
-NumDecimals                  RealLookingIntegers                25
-OverloadedRecordDot          RecordDotSelect                    26
-OverloadedRecordUpdate       RecordDotUpdate                    27 (*see* 26)
-PatternGuards                CasePatterns                       28
-PatternSynonyms              DataLikePatterns                   29
-PolyKinds                    ImplicitPolyKinds                  30
-RebindableSyntax             ImplicitUnPreludedOverloading      31
-RequiredTypeArguments        RequiredTypeParameters             32
-Safe                         SafeModuleGuarantee                33
-StandaloneKindSignatures     ExplicitKindSignatures             34
-Strict                       ImplicitStrictParameters           35
-StrictData                   ImplicitStrictDataFields           36 (*see* 35)
-TemplateHaskell              Templates                          37
-TemplateHaskellQuotes        QuasiQuotedTemplates               38 (*see* 37)
-TraditionalRecordSyntax      Records                            39
-TransformListComp            SQLLikeListComp                    40
-Trustworthy                  TrustedModuleGuarantee             41 (*see* 33)
-TypeAbstractions             ExplicitTypeParemeters             42
-TypeApplications             ExplicitTypeArguments              43 (*see* 42)
-TypeData                     DataLikeKindDecls                  44 (*see* 3)
-TypeSynonymInstances         InstanceUseTypeSynonyms            45
-Unsafe                       UnsafeModuleGuarantee              46 (*see* 33)
+AllowAmbiguousTypes          AmbiguousTypes                     rn-1_
+BangPatterns                 StrictPatterns                     rn-2 (*see* rn-35_)
+DataKinds                    DataKindPromotion                  rn-3_
+DefaultSignatures            DefaultedClassMethods              rn-4_
+DisambiguateRecordFields     HomoTypedDuplicateRecFields        rn-5_
+DuplicateRecordFields        HeteroTypedDuplicateRecFields      rn-6 (*see* rn-5_)
+ExistentialQuantification    ExistentialForAll                  rn-7_
+ExtendedDefaultRules         LiberalDefaultDecls                rn-8_
+ExtendedLiterals             SuffixedLiterals                   rn-9_
+FieldSelectors               RecordFieldSelectors               rn-10_
+ForeignFunctionInterface     FFI                                rn-11_
+FunctionalDependencies       ClassFunDependencies               rn-12_
+GADTSyntax                   SignaturedDataDecls                rn-13_
+ImplicitParams               ContextLiftedFunctions             rn-14_
+ImplicitStagePersistence     ImplicitMixedLevelsPersistence     rn-15_
+ImportShadowing              ImplicitShadowableImport           rn-16_
+InstanceSigs                 InstanceMethodSignatures           rn-17_
+KindSignatures               KindAnnotations                    rn-18_
+LazyFieldAnnotations         ExplicitLazyDataFields             rn-19 (*see* rn-35_)
+LinearTypes                  LinearConsumption                  rn-20_
+MagicHash                    HashSuffixedNames                  rn-21_
+MeaningfulMainReturn         ExitCodedMainReturn                rn-22_
+NamedDefaults                ClassSpecializedDefaultDecls       rn-23_
+NamedFieldPuns               RecordFieldsPuns                   rn-24_
+NumDecimals                  RealLookingIntegers                rn-25_
+OverloadedRecordDot          RecordDotSelect                    rn-26_
+OverloadedRecordUpdate       RecordDotUpdate                    rn-27 (*see* rn-26_)
+PatternGuards                CasePatterns                       rn-28_
+PatternSynonyms              DataLikePatterns                   rn-29_
+PolyKinds                    ImplicitPolyKinds                  rn-30_
+RebindableSyntax             ImplicitUnPreludedOverloading      rn-31_
+RequiredTypeArguments        RequiredTypeParameters             rn-32_
+Safe                         SafeModuleGuarantee                rn-33_
+StandaloneKindSignatures     ExplicitKindSignatures             rn-34_
+Strict                       ImplicitStrictParameters           rn-35_
+StrictData                   ImplicitStrictDataFields           rn-36 (*see* rn-35_)
+TemplateHaskell              Templates                          rn-37_
+TemplateHaskellQuotes        QuasiQuotedTemplates               rn-38 (*see* rn-37_)
+TraditionalRecordSyntax      Records                            rn-39_
+TransformListComp            SQLLikeListComp                    rn-40_
+Trustworthy                  TrustedModuleGuarantee             rn-41 (*see* rn-33_)
+TypeAbstractions             ExplicitTypeParemeters             rn-42_
+TypeApplications             ExplicitTypeArguments              rn-43 (*see* rn-42_)
+TypeData                     DataLikeKindDecls                  rn-44 (*see* rn-3_)
+TypeSynonymInstances         InstanceUseTypeSynonyms            rn-45_
+Unsafe                       UnsafeModuleGuarantee              rn-46 (*see* rn-33_)
 ===========================  ================================== ================
 
 This is 46 new extension names. Which is about 32% of all names.
 
+
 Reasons for renaming
 ~~~~~~~~~~~~~~~~~~~~~~
+
+.. _rn-1:
 
 #. *Current name:* ``AllowAmbiguousTypes``
 
