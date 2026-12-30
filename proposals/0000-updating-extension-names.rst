@@ -620,12 +620,18 @@ LANGUAGE pragma.
 ::
 
     {-# LANGUGE FFI #-}
-    {-# LANGUGE ExistentialForAll      #-}
-    {-# LANGUGE ExplicitTypeParemeters #-}
-    {-# LANGUGE ExplicitTypeArguments  #-}
-    {-# LANGUGE DataLikeKindDecls      #-}
-    {-# LANGUGE RequiredTypeParameters #-}
-    {-# LANGUGE RealLikeIntegers       #-}
+    {-# LANGUGE SafeModuleGuarantee      #-}
+    {-# LANGUGE ImplicitStrictParameters #-}
+    {-# LANGUGE ImplicitStrictDataFields #-}
+    {-# LANGUGE StrictPatterns           #-}
+    {-# LANGUGE KindAnnotations          #-}
+    {-# LANGUGE ExistentialForAll        #-}
+    {-# LANGUGE ExplicitTypeParemeters   #-}
+    {-# LANGUGE ExplicitTypeArguments    #-}
+    {-# LANGUGE DataLikeKindDecls        #-}
+    {-# LANGUGE RequiredTypeParameters   #-}
+    {-# LANGUGE RealLookingIntegers      #-}
+    {-# LANGUGE ExitCodedMainReturn      #-}
 	
     main :: IO ()
     main = pure ()
