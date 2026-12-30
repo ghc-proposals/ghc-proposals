@@ -87,15 +87,15 @@ has not one, but two names:
 - British-spelling with "S" ``GeneralisedNewtypeDeriving`` since GHC 8.6.1.
 
 This is because the British variant is not an additional extension, but
-US variant language extension has **an alternate name**: *the British one.*
+it is **an alternate name** of US variant language extension.
 
 Adding an alternate name means adding literally just 1 line of code in GHC.
-It is change ``extensionAlternateNames`` function at ``compiler/GHC/Driver/Flags.hs``
+It is a change of ``extensionAlternateNames`` function from ``compiler/GHC/Driver/Flags.hs``
 
 This proposal suggests adding extension alternate names to current names for 
 GHC 9.+ and 10.+ versions.
 
-And for GHC 10.+ versions in Stage 2, names will be swapped,
+And for GHC 10.+ versions in Stage 2, old and new names will be swapped,
 old names will become alternate names to new names.
 
 User Guide Documentation Cleaning
