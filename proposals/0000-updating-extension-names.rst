@@ -185,6 +185,8 @@ Reasons for renaming
    So, **the new name** ``AmbiguousTypes`` **is chosen.**
 
 #. see (35) for ``BangPatterns``
+
+.. _rn-3:
    
 #. *Current names:* ``DataKinds`` and ``TypeData``
 
@@ -200,6 +202,8 @@ Reasons for renaming
 
    So, **the new name** ``DataLikeKindDecls`` **is chosen.**
 
+.. _rn-4:
+
 #. *Current name:* ``DefaultSignatures``
 
    It is not about signatures of ``default`` declarations.
@@ -208,6 +212,8 @@ Reasons for renaming
    with specific signatures, marked with the ``default`` keyword.
 
    So, **the new name** ``DefaultedClassMethods`` **is chosen.**
+
+.. _rn-5:
 
 #. *Current names:* ``DisambiguateRecordFields`` and ``DuplicateRecordFields``
 
@@ -226,6 +232,8 @@ Reasons for renaming
 
 #. see (5) for ``DuplicateRecordFields``
 
+.. _rn-7:
+
 #. *Current name:* ``ExistentialQuantification``
 
    It is not about 
@@ -235,6 +243,8 @@ Reasons for renaming
    which is used in an existential role.
 
    So, **the new name** ``ExistentialForAll`` **is chosen.**
+
+.. _rn-8:
 
 #. *Current name:* ``ExtendedDefaultRules`` 
 
@@ -246,6 +256,8 @@ Reasons for renaming
 
    So, **the new name** ``LiberalDefaultDecls`` **is chosen.**
 
+.. _rn-9:
+
 #. *Current name:* ``ExtendedLiterals`` 
 
    It has a relative name. 
@@ -256,12 +268,16 @@ Reasons for renaming
 
    So, **the new name** ``SuffixedLiterals`` **is chosen.**
 
+.. _rn-10:
+
 #. *Current name:* ``FieldSelectors`` 
 
    It is a good name.
    But it looks unrelated to ``Record*`` extensions.
 
    So, **the new name** ``RecordFieldSelectors`` **is chosen.**
+
+.. _rn-11:
    
 #. *Current name:* ``ForeignFunctionInterface`` 
 
@@ -271,6 +287,8 @@ Reasons for renaming
 
    So, **the new name** ``FFI`` **is chosen.**
 
+.. _rn-12:
+
 #. *Current name:* ``FunctionalDependencies`` 
 
    It is a good name.
@@ -278,6 +296,8 @@ Reasons for renaming
    and we need to clarify which dependencies are meant.
 
    So, **the new name** ``ClassFunDependencies`` **is chosen.**
+
+.. _rn-13:
 
 #. *Current name:* ``GADTSyntax`` 
 
@@ -287,6 +307,8 @@ Reasons for renaming
    The extension is about using type signatures for data and newtype declarations.
 
    So, **the new name** ``SignaturedDataDecls`` **is chosen.**
+
+.. _rn-14:
 
 #. *Current name:* ``ImplicitParams`` 
 
@@ -303,6 +325,8 @@ Reasons for renaming
    used as arguments.
    
    So, **the new name** ``ContextLiftedFunctions`` **is chosen.**
+
+.. _rn-15:
 
 #. *Current name:* ``ImplicitStagePersistence`` 
 
@@ -321,6 +345,8 @@ Reasons for renaming
 
    So, **the new name** ``ImplicitMixedLevelsPersistence`` **is chosen.**
 
+.. _rn-16:
+
 #. *Current name:* ``ImportShadowing`` 
 
    It is a partial name.
@@ -332,6 +358,8 @@ Reasons for renaming
 
    So, **the new name** ``ImplicitShadowableImport`` **is chosen.**
   
+.. _rn-17:
+
 #. *Current name:* ``InstanceSigs`` 
 
    It is not about 
@@ -340,6 +368,8 @@ Reasons for renaming
    It is about allowing explicit signatures for methods inside instances.
 
    So, **the new name** ``InstanceMethodSignatures`` **is chosen.**
+
+.. _rn-18:
 
 #. *Current name:* ``KindSignatures`` 
 
@@ -352,6 +382,8 @@ Reasons for renaming
    So, **the new name** ``KindAnnotations`` **is chosen.**
 
 #. see (35) for ``LazyFieldAnnotations``
+
+.. _rn-20:
 
 #. *Current name:* ``LinearTypes`` 
 
