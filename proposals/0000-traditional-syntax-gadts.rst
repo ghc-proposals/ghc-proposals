@@ -120,6 +120,10 @@ The formal grammar changes for traditional Syntax GADTs:
     constrDecl ::= [ foralls ] [ context '=>' ] constr [ '::' atype ]      ;-- upd
 
 
+Sure, the traditional-like syntax "viewer of data declarations" for ``:info`` and error messaging 
+is also required to be updated to show the result type annotation if it is needed 
+(when the result type differs from that declared in LHS).
+
 Examples
 --------
 
