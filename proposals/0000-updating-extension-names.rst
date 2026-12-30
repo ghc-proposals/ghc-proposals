@@ -47,7 +47,7 @@ What is the difference between ``DisambiguateRecordFields`` and ``DuplicateRecor
 
 Even worse, some extension names have broken terminology, which pollutes all the documentation!
 Types are not linear in the ``LinearTypes`` extension!
-There are no guards in the ``PatternGuards`` extension!
+There are no logical guards in the ``PatternGuards`` extension!
 There is no existential quantifier ``exists a.`` / ``∃a.`` in the ``ExistentialQuantification`` extension!
 And it is not about synonyms of patterns in the ``PatternSynonyms`` extension.
 
