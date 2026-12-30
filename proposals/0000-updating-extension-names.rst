@@ -186,6 +186,8 @@ Reasons for renaming
    
    So, **the new name** ``AmbiguousTypes`` **is chosen.**
 
+   (go to table_)
+
 #. see (35) for ``BangPatterns``
 
    .. _rn-3:
@@ -203,6 +205,8 @@ Reasons for renaming
    ``TypeData`` is about declaring kinds the same way as ``data``.
 
    So, **the new name** ``DataLikeKindDecls`` **is chosen.**
+
+   (go to table_)
 
    .. _rn-4:
 
@@ -231,6 +235,8 @@ Reasons for renaming
    which have the same types.
 
    So, **the new name** ``HomoTypedDuplicateRecFields`` **is chosen.**
+
+   (go to table_)
 
 #. see (5) for ``DuplicateRecordFields``
 
@@ -279,6 +285,8 @@ Reasons for renaming
 
    So, **the new name** ``RecordFieldSelectors`` **is chosen.**
 
+   (go to table_)
+
    .. _rn-11:
    
 #. *Current name:* ``ForeignFunctionInterface`` 
@@ -309,6 +317,8 @@ Reasons for renaming
    The extension is about using type signatures for data and newtype declarations.
 
    So, **the new name** ``SignaturedDataDecls`` **is chosen.**
+
+   (go to table_)
 
    .. _rn-14:
 
@@ -347,6 +357,8 @@ Reasons for renaming
 
    So, **the new name** ``ImplicitMixedLevelsPersistence`` **is chosen.**
 
+   (go to table_)
+
    .. _rn-16:
 
 #. *Current name:* ``ImportShadowing`` 
@@ -383,6 +395,8 @@ Reasons for renaming
 
    So, **the new name** ``KindAnnotations`` **is chosen.**
 
+   (go to table_)
+
 #. see (35) for ``LazyFieldAnnotations``
 
    .. _rn-20:
@@ -415,6 +429,8 @@ Reasons for renaming
    which terminates evaluation with the exit code.
 
    So, **the new name** ``ExitCodedMainReturn`` **is chosen.**
+
+   (go to table_)
 
    .. _rn-23:
 
@@ -465,6 +481,8 @@ Reasons for renaming
 
    So, **the new name** ``RecordDotUpdate`` **is chosen.**
 
+   (go to table_)
+
 #. see (26) for ``OverloadedRecordUpdate``
 
    .. _rn-28:
@@ -502,6 +520,8 @@ Reasons for renaming
 
    So, **the new name** ``ImplicitPolyKinds`` **is chosen.**
 
+   (go to table_)
+
    .. _rn-31:
 
 #. *Current name:* ``RebindableSyntax`` 
@@ -538,6 +558,8 @@ Reasons for renaming
    
    (see Alternative for ``DelegatedTypeParameters`` )
 
+   (go to table_)
+
    .. _rn-33:
 
 #. *Current names:* ``Safe``, ``Trustworthy`` and ``Unsafe``
@@ -556,6 +578,8 @@ Reasons for renaming
    ``Unsafe`` is about "Unsafe" level module guarantee.
 
    So, **the new name** ``UnsafeModuleGuarantee`` **is chosen.**
+
+   (go to table_)
 
    .. _rn-34:
 
@@ -598,6 +622,8 @@ Reasons for renaming
 
    So, **the new name** ``ExplicitLazyDataFields`` **is chosen.**
 
+   (go to table_)
+
 #. see (35) for ``StrictData``
 
    .. _rn-37:
@@ -615,6 +641,8 @@ Reasons for renaming
    ``TemplateHaskellQuotes`` is about using quasi-qoutes for quote-templates.
 
    So, **the new name** ``QuasiQuotedTemplates`` **is chosen.**
+
+   (go to table_)
 
 #. see (37) for ``TemplateHaskellQuotes``
 
@@ -640,6 +668,8 @@ Reasons for renaming
 
    So, **the new name** ``SQLLikeListComp`` **is chosen.**
 
+   (go to table_)
+
 #. see (33) for ``Trustworthy``
 
    .. _rn-42:
@@ -660,6 +690,8 @@ Reasons for renaming
    as function arguments.
 
    So, **the new name** ``ExplicitTypeArguments`` **is chosen.**
+
+   (go to table_)
 
 #. see (42) for ``TypeApplications``
 
@@ -684,6 +716,8 @@ Reasons for renaming
    Extension is about using type synonyms in instances.
 
    So, **the new name** ``InstanceUseTypeSynonyms`` **is chosen.**
+
+   (go to table_)
    
 #. see (33) for ``Unsafe``
 
