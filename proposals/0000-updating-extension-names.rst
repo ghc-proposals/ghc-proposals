@@ -188,7 +188,7 @@ Reasons for renaming
 
    (go to table_)
 
-#. see (35) for ``BangPatterns``
+#. see (rn-35_) for ``BangPatterns``
 
    .. _rn-3:
    
@@ -238,7 +238,7 @@ Reasons for renaming
 
    (go to table_)
 
-#. see (5) for ``DuplicateRecordFields``
+#. see (rn-5_) for ``DuplicateRecordFields``
 
    .. _rn-7:
 
@@ -397,7 +397,7 @@ Reasons for renaming
 
    (go to table_)
 
-#. see (35) for ``LazyFieldAnnotations``
+#. see (rn-35_) for ``LazyFieldAnnotations``
 
    .. _rn-20:
 
@@ -485,7 +485,7 @@ Reasons for renaming
 
    (go to table_)
 
-#. see (26) for ``OverloadedRecordUpdate``
+#. see (rn-26_) for ``OverloadedRecordUpdate``
 
    .. _rn-28:
 
@@ -626,7 +626,7 @@ Reasons for renaming
 
    (go to table_)
 
-#. see (35) for ``StrictData``
+#. see (rn-35_) for ``StrictData``
 
    .. _rn-37:
 
@@ -646,7 +646,7 @@ Reasons for renaming
 
    (go to table_)
 
-#. see (37) for ``TemplateHaskellQuotes``
+#. see (rn-37_) for ``TemplateHaskellQuotes``
 
    .. _rn-39:
 
@@ -672,7 +672,7 @@ Reasons for renaming
 
    (go to table_)
 
-#. see (33) for ``Trustworthy``
+#. see (rn-33_) for ``Trustworthy``
 
    .. _rn-42:
  
@@ -695,9 +695,9 @@ Reasons for renaming
 
    (go to table_)
 
-#. see (42) for ``TypeApplications``
+#. see (rn-42_) for ``TypeApplications``
 
-#. see (3) for ``TypeData``
+#. see (rn-3_) for ``TypeData``
 
    .. _rn-45:
 
@@ -721,7 +721,7 @@ Reasons for renaming
 
    (go to table_)
    
-#. see (33) for ``Unsafe``
+#. see (rn-33_) for ``Unsafe``
 
 Examples
 --------
