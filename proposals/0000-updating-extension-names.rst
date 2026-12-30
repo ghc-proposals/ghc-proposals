@@ -10,7 +10,7 @@ Updating Extension Names
 .. sectnum::
 .. contents::
 
-We propose to update Extension Names - add new, more meaningful ones,
+We suggest to update some Extension Names - add new, more meaningful ones,
 and make the current ones synonyms.
 
 Motivation
