@@ -117,6 +117,8 @@ are described further.
 
 The table of new and current extension names in alphabetical order:
 
+.. _table:
+
 ===========================  ================================== ================
 Current Extension name       New Extension name                 Reason number
 ===========================  ================================== ================
@@ -174,7 +176,7 @@ This is 46 new extension names. Which is about 32% of all names.
 Reasons for renaming
 ~~~~~~~~~~~~~~~~~~~~~~
 
-.. _rn-1:
+   .. _rn-1:
 
 #. *Current name:* ``AllowAmbiguousTypes``
 
@@ -186,7 +188,7 @@ Reasons for renaming
 
 #. see (35) for ``BangPatterns``
 
-.. _rn-3:
+   .. _rn-3:
    
 #. *Current names:* ``DataKinds`` and ``TypeData``
 
@@ -202,7 +204,7 @@ Reasons for renaming
 
    So, **the new name** ``DataLikeKindDecls`` **is chosen.**
 
-.. _rn-4:
+   .. _rn-4:
 
 #. *Current name:* ``DefaultSignatures``
 
@@ -213,7 +215,7 @@ Reasons for renaming
 
    So, **the new name** ``DefaultedClassMethods`` **is chosen.**
 
-.. _rn-5:
+   .. _rn-5:
 
 #. *Current names:* ``DisambiguateRecordFields`` and ``DuplicateRecordFields``
 
@@ -232,7 +234,7 @@ Reasons for renaming
 
 #. see (5) for ``DuplicateRecordFields``
 
-.. _rn-7:
+   .. _rn-7:
 
 #. *Current name:* ``ExistentialQuantification``
 
@@ -244,7 +246,7 @@ Reasons for renaming
 
    So, **the new name** ``ExistentialForAll`` **is chosen.**
 
-.. _rn-8:
+   .. _rn-8:
 
 #. *Current name:* ``ExtendedDefaultRules`` 
 
@@ -256,7 +258,7 @@ Reasons for renaming
 
    So, **the new name** ``LiberalDefaultDecls`` **is chosen.**
 
-.. _rn-9:
+   .. _rn-9:
 
 #. *Current name:* ``ExtendedLiterals`` 
 
@@ -268,7 +270,7 @@ Reasons for renaming
 
    So, **the new name** ``SuffixedLiterals`` **is chosen.**
 
-.. _rn-10:
+   .. _rn-10:
 
 #. *Current name:* ``FieldSelectors`` 
 
@@ -277,7 +279,7 @@ Reasons for renaming
 
    So, **the new name** ``RecordFieldSelectors`` **is chosen.**
 
-.. _rn-11:
+   .. _rn-11:
    
 #. *Current name:* ``ForeignFunctionInterface`` 
 
@@ -287,7 +289,7 @@ Reasons for renaming
 
    So, **the new name** ``FFI`` **is chosen.**
 
-.. _rn-12:
+   .. _rn-12:
 
 #. *Current name:* ``FunctionalDependencies`` 
 
@@ -297,7 +299,7 @@ Reasons for renaming
 
    So, **the new name** ``ClassFunDependencies`` **is chosen.**
 
-.. _rn-13:
+   .. _rn-13:
 
 #. *Current name:* ``GADTSyntax`` 
 
@@ -308,7 +310,7 @@ Reasons for renaming
 
    So, **the new name** ``SignaturedDataDecls`` **is chosen.**
 
-.. _rn-14:
+   .. _rn-14:
 
 #. *Current name:* ``ImplicitParams`` 
 
@@ -326,7 +328,7 @@ Reasons for renaming
    
    So, **the new name** ``ContextLiftedFunctions`` **is chosen.**
 
-.. _rn-15:
+   .. _rn-15:
 
 #. *Current name:* ``ImplicitStagePersistence`` 
 
@@ -345,7 +347,7 @@ Reasons for renaming
 
    So, **the new name** ``ImplicitMixedLevelsPersistence`` **is chosen.**
 
-.. _rn-16:
+   .. _rn-16:
 
 #. *Current name:* ``ImportShadowing`` 
 
@@ -358,7 +360,7 @@ Reasons for renaming
 
    So, **the new name** ``ImplicitShadowableImport`` **is chosen.**
   
-.. _rn-17:
+   .. _rn-17:
 
 #. *Current name:* ``InstanceSigs`` 
 
@@ -369,7 +371,7 @@ Reasons for renaming
 
    So, **the new name** ``InstanceMethodSignatures`` **is chosen.**
 
-.. _rn-18:
+   .. _rn-18:
 
 #. *Current name:* ``KindSignatures`` 
 
@@ -383,7 +385,7 @@ Reasons for renaming
 
 #. see (35) for ``LazyFieldAnnotations``
 
-.. _rn-20:
+   .. _rn-20:
 
 #. *Current name:* ``LinearTypes`` 
 
@@ -393,7 +395,7 @@ Reasons for renaming
 
    So, **the new name** ``LinearConsumption`` **is chosen.**
 
-.. _rn-21:
+   .. _rn-21:
 
 #. *Current name:* ``MagicHash`` 
 
@@ -403,7 +405,7 @@ Reasons for renaming
 
    So, **the new name** ``HashSuffixedNames`` **is chosen.**
 
-.. _rn-22:
+   .. _rn-22:
 
 #. *Current name:* ``MeaningfulMainReturn`` 
 
@@ -414,7 +416,7 @@ Reasons for renaming
 
    So, **the new name** ``ExitCodedMainReturn`` **is chosen.**
 
-.. _rn-23:
+   .. _rn-23:
 
 #. *Current name:* ``NamedDefaults`` 
 
@@ -424,7 +426,7 @@ Reasons for renaming
 
    So, **the new name** ``ClassSpecializedDefaultDecls`` **is chosen.**
 
-.. _rn-24:
+   .. _rn-24:
 
 #. *Current name:* ``NamedFieldPuns`` 
 
@@ -434,7 +436,7 @@ Reasons for renaming
 
    So, **the new name** ``RecordFieldsPuns`` **is chosen.**
 
-.. _rn-25:
+   .. _rn-25:
 
 #. *Current name:* ``NumDecimals`` 
 
@@ -444,7 +446,7 @@ Reasons for renaming
 
    So, **the new name** ``RealLookingIntegers`` **is chosen.**
    
-.. _rn-26:
+   .. _rn-26:
 
 #. *Current names:* ``OverloadedRecordDot`` and ``OverloadedRecordUpdate``
 
@@ -465,7 +467,7 @@ Reasons for renaming
 
 #. see (26) for ``OverloadedRecordUpdate``
 
-.. _rn-28:
+   .. _rn-28:
 
 #. *Current name:* ``PatternGuards`` 
 
@@ -475,7 +477,7 @@ Reasons for renaming
 
    So, **the new name** ``CasePatterns`` **is chosen.**
 
-.. _rn-29:
+   .. _rn-29:
 
 #. *Current name:* ``PatternSynonyms`` 
 
@@ -487,7 +489,7 @@ Reasons for renaming
 
    So, **the new name** ``DataLikePatterns`` **is chosen.**
 
-.. _rn-30:
+   .. _rn-30:
 
 #. *Current name:* ``PolyKinds`` 
 
@@ -500,7 +502,7 @@ Reasons for renaming
 
    So, **the new name** ``ImplicitPolyKinds`` **is chosen.**
 
-.. _rn-31:
+   .. _rn-31:
 
 #. *Current name:* ``RebindableSyntax`` 
 
@@ -512,7 +514,7 @@ Reasons for renaming
 
    So, **the new name** ``ImplicitUnPreludedOverloading`` **is chosen.**
 
-.. _rn-32:
+   .. _rn-32:
   
 #. *Current name:* ``RequiredTypeArguments`` 
 
@@ -536,7 +538,7 @@ Reasons for renaming
    
    (see Alternative for ``DelegatedTypeParameters`` )
 
-.. _rn-33:
+   .. _rn-33:
 
 #. *Current names:* ``Safe``, ``Trustworthy`` and ``Unsafe``
 
@@ -555,7 +557,7 @@ Reasons for renaming
 
    So, **the new name** ``UnsafeModuleGuarantee`` **is chosen.**
 
-.. _rn-34:
+   .. _rn-34:
 
 #. *Current name:* ``StandaloneKindSignatures`` 
 
@@ -566,7 +568,7 @@ Reasons for renaming
 
    So, **the new name** ``ExplicitKindSignatures`` **is chosen.**
 
-.. _rn-35:
+   .. _rn-35:
 
 #. *Current names:* ``Strict``, ``StrictData``, ``BangPatterns`` and ``LazyFieldAnnotations``
 
@@ -598,7 +600,7 @@ Reasons for renaming
 
 #. see (35) for ``StrictData``
 
-.. _rn-37:
+   .. _rn-37:
 
 #. *Current names:* ``TemplateHaskell`` and ``TemplateHaskellQuotes``
 
@@ -616,7 +618,7 @@ Reasons for renaming
 
 #. see (37) for ``TemplateHaskellQuotes``
 
-.. _rn-39:
+   .. _rn-39:
 
 #. *Current name:* ``TraditionalRecordSyntax`` 
 
@@ -626,7 +628,7 @@ Reasons for renaming
 
    So, **the new name** ``Records`` **is chosen.**
 
-.. _rn-40:
+   .. _rn-40:
 
 #. *Current name:* ``TransformListComp`` 
 
@@ -640,7 +642,7 @@ Reasons for renaming
 
 #. see (33) for ``Trustworthy``
 
-.. _rn-42:
+   .. _rn-42:
  
 #. *Current names:* ``TypeAbstractions`` and ``TypeApplications``
 
@@ -663,7 +665,7 @@ Reasons for renaming
 
 #. see (3) for ``TypeData``
 
-.. _rn-45:
+   .. _rn-45:
 
 #. *Current name:* ``TypeSynonymInstances`` 
 
