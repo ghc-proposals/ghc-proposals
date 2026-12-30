@@ -61,9 +61,10 @@ For example ``OverloadedRecordDot`` and ``OverloadedStrings`` and many otheres.
 Most people just use mnemonics to remember all the names of extensions.
 But it is too many of them now to remember well every name.
 
-The time has come to make all names of extensions meaningful!
+The time comes to make all extension names meaningful! To avoid confusion 
+for newcomers and make navigation easier for skilled Haskellers.
 
-Even though this proposal looks controversial, it is quite minimalistic.
+Even though this proposal looks controversial at first glance, it is quite minimalistic.
 
 
 Proposed Change Specification
