@@ -393,6 +393,8 @@ Reasons for renaming
 
    So, **the new name** ``LinearConsumption`` **is chosen.**
 
+.. _rn-21:
+
 #. *Current name:* ``MagicHash`` 
 
    It has a relative name and magical. How magical is Hash?
@@ -400,6 +402,8 @@ Reasons for renaming
    It is about using Hash as a suffix in identifers/names.
 
    So, **the new name** ``HashSuffixedNames`` **is chosen.**
+
+.. _rn-22:
 
 #. *Current name:* ``MeaningfulMainReturn`` 
 
@@ -410,6 +414,8 @@ Reasons for renaming
 
    So, **the new name** ``ExitCodedMainReturn`` **is chosen.**
 
+.. _rn-23:
+
 #. *Current name:* ``NamedDefaults`` 
 
    It has an unclear which default?
@@ -417,6 +423,8 @@ Reasons for renaming
    It is about allowing specialized by a classnames default declarations.
 
    So, **the new name** ``ClassSpecializedDefaultDecls`` **is chosen.**
+
+.. _rn-24:
 
 #. *Current name:* ``NamedFieldPuns`` 
 
@@ -426,6 +434,8 @@ Reasons for renaming
 
    So, **the new name** ``RecordFieldsPuns`` **is chosen.**
 
+.. _rn-25:
+
 #. *Current name:* ``NumDecimals`` 
 
    It has unclear meanings, even though it is described quite directly, about "Num" class overloading.
@@ -434,6 +444,8 @@ Reasons for renaming
 
    So, **the new name** ``RealLookingIntegers`` **is chosen.**
    
+.. _rn-26:
+
 #. *Current names:* ``OverloadedRecordDot`` and ``OverloadedRecordUpdate``
 
    Both ``OverloadedRecordDot`` and ``OverloadedRecordUpdate`` 
@@ -453,6 +465,8 @@ Reasons for renaming
 
 #. see (26) for ``OverloadedRecordUpdate``
 
+.. _rn-28:
+
 #. *Current name:* ``PatternGuards`` 
 
    It has nothing common with guards (boolean-like expressions).
@@ -460,6 +474,8 @@ Reasons for renaming
    It is about allowing transformation before pattern-mathcing in case altenatives.
 
    So, **the new name** ``CasePatterns`` **is chosen.**
+
+.. _rn-29:
 
 #. *Current name:* ``PatternSynonyms`` 
 
@@ -470,6 +486,8 @@ Reasons for renaming
    which look like data constructors.
 
    So, **the new name** ``DataLikePatterns`` **is chosen.**
+
+.. _rn-30:
 
 #. *Current name:* ``PolyKinds`` 
 
@@ -482,6 +500,8 @@ Reasons for renaming
 
    So, **the new name** ``ImplicitPolyKinds`` **is chosen.**
 
+.. _rn-31:
+
 #. *Current name:* ``RebindableSyntax`` 
 
    It is not about syntax. 
@@ -491,6 +511,8 @@ Reasons for renaming
    which disqualify overloading function names from Prelude.
 
    So, **the new name** ``ImplicitUnPreludedOverloading`` **is chosen.**
+
+.. _rn-32:
   
 #. *Current name:* ``RequiredTypeArguments`` 
 
@@ -514,6 +536,8 @@ Reasons for renaming
    
    (see Alternative for ``DelegatedTypeParameters`` )
 
+.. _rn-33:
+
 #. *Current names:* ``Safe``, ``Trustworthy`` and ``Unsafe``
 
    All 3 names are short, but they looks unrelated with unclear meaning.
@@ -531,6 +555,8 @@ Reasons for renaming
 
    So, **the new name** ``UnsafeModuleGuarantee`` **is chosen.**
 
+.. _rn-34:
+
 #. *Current name:* ``StandaloneKindSignatures`` 
 
    It has a unclear name. Does exist Non-Standalone Kind Signatures?
@@ -539,6 +565,8 @@ Reasons for renaming
    The better name would be a ``KindSignatures``, but it is already used name.
 
    So, **the new name** ``ExplicitKindSignatures`` **is chosen.**
+
+.. _rn-35:
 
 #. *Current names:* ``Strict``, ``StrictData``, ``BangPatterns`` and ``LazyFieldAnnotations``
 
@@ -570,6 +598,8 @@ Reasons for renaming
 
 #. see (35) for ``StrictData``
 
+.. _rn-37:
+
 #. *Current names:* ``TemplateHaskell`` and ``TemplateHaskellQuotes``
 
    Both ``TemplateHaskell`` and ``TemplateHaskellQuotes`` 
@@ -586,6 +616,8 @@ Reasons for renaming
 
 #. see (37) for ``TemplateHaskellQuotes``
 
+.. _rn-39:
+
 #. *Current name:* ``TraditionalRecordSyntax`` 
 
    It has a unclear name. Does exist Non-Traditional Record Syntax?
@@ -593,6 +625,8 @@ Reasons for renaming
    The extesion is about allowing Records: to define and to use.
 
    So, **the new name** ``Records`` **is chosen.**
+
+.. _rn-40:
 
 #. *Current name:* ``TransformListComp`` 
 
@@ -605,6 +639,8 @@ Reasons for renaming
    So, **the new name** ``SQLLikeListComp`` **is chosen.**
 
 #. see (33) for ``Trustworthy``
+
+.. _rn-42:
  
 #. *Current names:* ``TypeAbstractions`` and ``TypeApplications``
 
@@ -626,6 +662,8 @@ Reasons for renaming
 #. see (42) for ``TypeApplications``
 
 #. see (3) for ``TypeData``
+
+.. _rn-45:
 
 #. *Current name:* ``TypeSynonymInstances`` 
 
