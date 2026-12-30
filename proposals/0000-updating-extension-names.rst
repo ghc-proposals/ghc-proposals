@@ -133,7 +133,7 @@ FieldSelectors               RecordFieldSelectors               10
 ForeignFunctionInterface     FFI                                11
 FunctionalDependencies       ClassFunDependencies               12
 GADTSyntax                   SignaturedDataDecls                13
-ImplicitParams               ConstraintLikeFunctions            14
+ImplicitParams               ContextLiftedFunctions             14
 ImplicitStagePersistence     ImplicitMixedLevelsPersistence     15
 ImportShadowing              ImplicitShadowableImport           16
 InstanceSigs                 InstanceMethodSignatures           17
@@ -299,7 +299,7 @@ Reasons for renaming
    they could be explicitly defined, shadowed and
    used as arguments.
    
-   So, **the new name** ``ConstraintLikeFunctions`` **is chosen.**
+   So, **the new name** ``ContextLiftedFunctions`` **is chosen.**
 
 #. *Current name:* ``ImplicitStagePersistence`` 
 
