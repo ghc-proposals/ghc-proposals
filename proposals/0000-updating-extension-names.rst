@@ -59,7 +59,7 @@ And vice versa, some unrelated extensions look related!
 For example ``OverloadedRecordDot`` and ``OverloadedStrings`` and many otheres.
 
 Most people just use mnemonics to remember all the names of extensions.
-But it is too many of them now to remember well every name.
+But it is too many of them nowdays to remember well every name.
 
 The time comes to make all extension names meaningful! To avoid confusion 
 for newcomers and make extensions navigation easier for skilled Haskellers.
