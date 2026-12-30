@@ -477,7 +477,7 @@ Reasons for renaming
 
    So, **the new name** ``RequiredTypeParameters`` **is chosen.**
    
-   (see Alternative)
+   (see Alternative for ``DelegatedTypeParameters`` )
 
 #. *Current names:* ``Safe``, ``Trustworthy`` and ``Unsafe``
 
